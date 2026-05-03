@@ -1,0 +1,89 @@
+<view class="container">
+  <scroll-view class="content-scroll" scroll-y="true">
+    <view class="tour-image" style="background: linear-gradient(135deg, #a8e0d2 0%, #55c9aa 100%); display: flex; align-items: center; justify-content: center;">
+      <text style="font-size: 80rpx;">🗺️</text>
+    </view>
+    
+    <view class="tour-header">
+      <text class="tour-name">{{tour.name}}</text>
+      <view class="tour-tags">
+        <text class="tag" wx:for="{{tour.tags}}" wx:key="index">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="price-section">
+      <text class="price-label">价格</text>
+      <text class="price-value">¥{{tour.price}}起</text>
+      <text class="price-unit">/{{tour.duration}}日</text>
+    </view>
+
+    <view class="info-card">
+      <view class="info-row">
+        <view class="info-item">
+          <text class="info-icon">📍</text>
+          <text class="info-text">目的地：{{tour.destination}}</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <view class="info-item">
+          <text class="info-icon">📅</text>
+          <text class="info-text">行程天数：{{tour.duration}}天</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">👥</text>
+          <text class="info-text">剩余名额：{{tour.max_capacity - tour.current_count}}人</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <view class="info-item">
+          <text class="info-icon">🏨</text>
+          <text class="info-text">住宿标准：{{tour.accommodation}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">🍽️</text>
+          <text class="info-text">餐饮标准：{{tour.meals}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">行程介绍</text>
+      <text class="section-content">{{tour.description}}</text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">每日行程</text>
+      <view class="itinerary-list">
+        <view class="itinerary-item" wx:for="{{tour.itinerary}}" wx:key="index">
+          <view class="day-badge">Day {{index + 1}}</view>
+          <view class="itinerary-content">
+            <text class="itinerary-title">{{item.title}}</text>
+            <text class="itinerary-desc">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">服务保障</text>
+      <view class="service-list">
+        <view class="service-item" wx:for="{{tour.services}}" wx:key="index">
+          <text class="service-icon">✓</text>
+          <text class="service-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <view class="contact-btn" bindtap="contactUs">
+      <text class="contact-icon">📞</text>
+      <text class="contact-text">联系客服</text>
+    </view>
+    <view class="book-btn" bindtap="bookTour">
+      <text class="book-text">立即报名</text>
+    </view>
+  </view>
+</view>

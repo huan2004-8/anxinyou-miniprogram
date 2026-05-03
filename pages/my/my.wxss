@@ -1,0 +1,261 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  position: relative;
+  padding-top: 60rpx;
+  padding-bottom: 40rpx;
+}
+
+.header-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400rpx;
+  background: linear-gradient(180deg, #a8e0d2 0%, #d5f0e6 100%);
+}
+
+.header-content {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20rpx;
+}
+
+.avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 6rpx solid #fff;
+  box-shadow: 0 8rpx 24rpx rgba(0, 184, 148, 0.3);
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-default {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #00b894 0%, #55c9aa 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.avatar-text {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.edit-btn {
+  position: absolute;
+  right: 40rpx;
+  padding: 8rpx 20rpx;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #00b894;
+}
+
+.user-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.user-id {
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.user-phone {
+  font-size: 24rpx;
+  color: #666;
+  margin-top: 4rpx;
+}
+
+.menu-row {
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  padding: 40rpx 20rpx;
+  margin-top: 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-icon {
+  width: 90rpx;
+  height: 90rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36rpx;
+  color: #fff;
+  margin-bottom: 12rpx;
+}
+
+.favorite-icon {
+  background-color: #fd79a8;
+}
+
+.journey-icon {
+  background-color: #fdcb6e;
+}
+
+.signup-icon {
+  background-color: #74b9ff;
+}
+
+.message-icon {
+  background-color: #00b894;
+}
+
+.menu-text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.user-detail-section {
+  background-color: #fff;
+  margin: 0 30rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 20rpx 0;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 2rpx solid #f5f5f5;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-icon {
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.detail-content {
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.emergency-section {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+  margin: 0 30rpx 20rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(253, 203, 110, 0.3);
+}
+
+.emergency-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #f39c12;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40rpx;
+  color: #fff;
+  margin-right: 20rpx;
+}
+
+.emergency-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #e67e22;
+}
+
+.other-section {
+  background-color: #fff;
+  margin: 0 30rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+  color: #999;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.other-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.other-item:last-child {
+  border-bottom: none;
+}
+
+.item-icon {
+  font-size: 32rpx;
+  color: #00b894;
+  margin-right: 20rpx;
+}
+
+.item-text {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.item-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+.logout-btn .item-text {
+  color: #e74c3c;
+}
+
+.logout-btn .item-icon {
+  color: #e74c3c;
+}

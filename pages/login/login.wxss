@@ -1,0 +1,169 @@
+page {
+  height: 100%;
+  background: linear-gradient(180deg, #e8f5f3 0%, #f0f8f5 50%, #f5faf8 100%);
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  width: 100%;
+  padding-top: 350rpx;
+  padding-bottom: 10rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.logo {
+  width: 180rpx;
+  height: 180rpx;
+  margin-bottom: 16rpx;
+}
+
+.app-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #00b894;
+}
+
+.illustration {
+  width: 100%;
+  height: 400rpx;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.background-text {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: rgba(0, 184, 148, 0.08);
+  margin: 20rpx;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  padding: 0 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #00b894;
+  margin-bottom: 60rpx;
+}
+
+.login-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.login-btn {
+  width: 100%;
+  height: 96rpx;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.phone-btn {
+  background: linear-gradient(135deg, #00b894 0%, #00cec9 100%);
+  box-shadow: 0 8rpx 24rpx rgba(0, 184, 148, 0.3);
+}
+
+.wechat-btn {
+  background: linear-gradient(135deg, #55c57a 0%, #00b894 100%);
+  box-shadow: 0 8rpx 24rpx rgba(85, 197, 122, 0.3);
+}
+
+.btn-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+}
+
+.btn-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.agreement {
+  display: flex;
+  align-items: center;
+  margin-top: 40rpx;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.checkbox {
+  width: 28rpx;
+  height: 28rpx;
+  margin-right: 12rpx;
+}
+
+.checkbox-inner {
+  width: 100%;
+  height: 100%;
+  border: 2rpx solid #ccc;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox-inner.checked {
+  background-color: #00b894;
+  border-color: #00b894;
+}
+
+.check-icon {
+  font-size: 20rpx;
+  color: #ffffff;
+}
+
+.agreement-text {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.link-text {
+  font-size: 24rpx;
+  color: #00b894;
+  margin: 0 4rpx;
+}
+
+.footer {
+  padding: 40rpx 0;
+}
+
+.copyright {
+  font-size: 22rpx;
+  color: #cccccc;
+}

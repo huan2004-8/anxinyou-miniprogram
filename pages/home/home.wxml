@@ -1,0 +1,91 @@
+<view class="container">
+  <view class="header">
+    <view class="logo-section">
+      <image class="logo" src="../../assets/app.jpg" mode="aspectFit"></image>
+      <view class="title-area">
+        <text class="app-name">安心游</text>
+        <text class="app-subtitle">老年人智能旅游助手</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="search-section">
+    <input class="search-input" placeholder="搜索目的地、酒店、旅游团" placeholder-class="search-placeholder" bindconfirm="onSearch"/>
+    <text class="search-icon" style="font-size: 32rpx;">🔍</text>
+  </view>
+
+  <view class="main-features">
+    <view class="feature-row">
+      <view class="feature-item" bindtap="navigateTo" data-type="emergency">
+        <view class="feature-icon emergency-bg">
+          <text style="font-size: 40rpx; color: #fff;">🆘</text>
+        </view>
+        <text class="feature-text">紧急呼叫</text>
+      </view>
+      <view class="feature-item" bindtap="navigateTo" data-type="trip">
+        <view class="feature-icon trip-bg">
+          <text style="font-size: 40rpx; color: #fff;">📅</text>
+        </view>
+        <text class="feature-text">智能行程</text>
+      </view>
+      <view class="feature-item" bindtap="navigateTo" data-type="tour">
+        <view class="feature-icon tour-bg">
+          <text style="font-size: 40rpx; color: #fff;">🚌</text>
+        </view>
+        <text class="feature-text">安心旅游团</text>
+      </view>
+      <view class="feature-item" bindtap="navigateTo" data-type="guide">
+        <view class="feature-icon guide-bg">
+          <text style="font-size: 40rpx; color: #fff;">📖</text>
+        </view>
+        <text class="feature-text">安全指南</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">
+    <text class="title-text">推荐旅游团</text>
+    <text class="more-btn" bindtap="goToTourGroup">更多 ></text>
+  </view>
+
+  <scroll-view class="tour-scroll" scroll-x="true">
+    <view class="tour-cards">
+      <view class="tour-card" wx:for="{{recommendedTours}}" wx:key="id" bindtap="goToTourDetail" data-id="{{item.id}}">
+        <view class="tour-image" style="background: linear-gradient(135deg, #a8e0d2 0%, #55c9aa 100%); display: flex; align-items: center; justify-content: center;">
+          <text style="font-size: 50rpx;">🗺️</text>
+        </view>
+        <view class="tour-info">
+          <text class="tour-name">{{item.name}}</text>
+          <text class="tour-price">¥{{item.price}}起/{{item.duration}}日</text>
+          <view class="tour-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="section-title">
+    <text class="title-text">老年友好酒店</text>
+    <text class="more-btn" bindtap="goToAccommodation">更多 ></text>
+  </view>
+
+  <view class="hotel-list">
+    <view class="hotel-card" wx:for="{{recommendedHotels}}" wx:key="id" bindtap="goToHotelDetail" data-id="{{item.id}}">
+      <view class="hotel-image" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); display: flex; align-items: center; justify-content: center;">
+        <text style="font-size: 50rpx;">🏨</text>
+      </view>
+      <view class="hotel-content">
+        <text class="hotel-name">{{item.name}}</text>
+        <view class="hotel-rating">
+          <text class="stars">{{getStars(item.rating)}}</text>
+          <text class="rating-score">{{item.rating}}</text>
+        </view>
+        <view class="hotel-tags">
+          <text class="hotel-tag" wx:for="{{item.tags}}" wx:key="index">{{item}}</text>
+        </view>
+        <text class="hotel-price">¥{{item.price_per_night}} <text class="price-unit">起/晚</text></text>
+      </view>
+    </view>
+  </view>
+</view>

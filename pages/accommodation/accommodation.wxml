@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 'hotel' ? 'active' : ''}}" bindtap="switchTab" data-tab="hotel">
+      <text class="tab-text">酒店</text>
+    </view>
+    <view class="tab-item {{currentTab === 'homestay' ? 'active' : ''}}" bindtap="switchTab" data-tab="homestay">
+      <text class="tab-text">民宿</text>
+    </view>
+  </view>
+
+  <view class="filter-bar">
+    <view class="date-section">
+      <view class="date-item">
+        <text class="date-label">住</text>
+        <text class="date-value">08-12</text>
+      </view>
+      <text class="date-separator">~</text>
+      <view class="date-item">
+        <text class="date-label">离</text>
+        <text class="date-value">08-15</text>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="location-section" bindtap="selectLocation">
+      <text class="location-text">北京市</text>
+      <text class="arrow-icon" style="font-size: 20rpx; margin-left: 8rpx; opacity: 0.5;">▼</text>
+    </view>
+    <view class="divider"></view>
+    <view class="filter-tag" bindtap="selectFilter">
+      <text class="filter-text">老人友好</text>
+      <text class="arrow-icon" style="font-size: 20rpx; margin-left: 8rpx; opacity: 0.5;">▼</text>
+    </view>
+  </view>
+
+  <view class="sort-bar">
+    <view class="sort-item" bindtap="sortBy" data-sort="distance">
+      <text class="sort-text">位置距离</text>
+      <text class="arrow-icon" style="font-size: 20rpx; margin-left: 8rpx; opacity: 0.5;">▼</text>
+    </view>
+    <view class="sort-item" bindtap="sortBy" data-sort="star">
+      <text class="sort-text">星级价格</text>
+      <text class="arrow-icon" style="font-size: 20rpx; margin-left: 8rpx; opacity: 0.5;">▼</text>
+    </view>
+    <view class="sort-item" bindtap="sortBy" data-sort="recommend">
+      <text class="sort-text">推荐排序</text>
+      <text class="arrow-icon" style="font-size: 20rpx; margin-left: 8rpx; opacity: 0.5;">▼</text>
+    </view>
+    <view class="sort-item" bindtap="showMoreFilter">
+      <text class="sort-text">更多筛选</text>
+      <text class="arrow-icon" style="font-size: 20rpx; margin-left: 8rpx; opacity: 0.5;">▼</text>
+    </view>
+  </view>
+
+  <scroll-view class="hotel-scroll" scroll-y="true">
+    <view class="hotel-grid">
+      <view class="hotel-card" wx:for="{{hotels}}" wx:key="id" bindtap="goToHotelDetail" data-id="{{item.id}}">
+        <view class="hotel-image" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); display: flex; align-items: center; justify-content: center;">
+          <text style="font-size: 60rpx;">{{item.type === 'homestay' ? '🏠' : '🏨'}}</text>
+        </view>
+        <view class="hotel-info">
+          <text class="hotel-name">{{item.name}}</text>
+          <view class="hotel-meta">
+            <text class="hotel-rating">{{item.rating}}分</text>
+            <text class="hotel-distance">{{item.distance}}</text>
+          </view>
+          <view wx:if="{{item.type === 'homestay'}}" class="homestay-extra">
+            <text class="host-info">房东：{{item.host}}</text>
+            <text class="feature-tag">{{item.feature}}</text>
+          </view>
+          <view class="hotel-price-row">
+            <text class="hotel-price">¥{{item.price_per_night}}{{item.type === 'homestay' ? '/晚' : '起'}}</text>
+            <view class="favorite-btn" catchtap="toggleFavorite" data-id="{{item.id}}">
+              <text class="favorite-icon" style="font-size: 36rpx;">{{item.isFavorited ? '❤️' : '🤍'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,397 @@
+
+# 安心游老年人智能旅游系统 - 数据库设计文档
+
+## 一、数据库概述
+本数据库采用 MySQL 设计，包含以下核心表结构，支持用户管理、行程规划、酒店预订、紧急联系人、消息通知等功能。
+
+---
+
+## 二、表结构设计
+
+### 1. 用户表 (users)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 用户唯一标识 |
+| openid | VARCHAR(100) | UNIQUE, NOT NULL | 微信小程序OpenID |
+| nickname | VARCHAR(50) | NOT NULL | 用户昵称 |
+| avatar_url | VARCHAR(255) | | 用户头像URL |
+| phone | VARCHAR(20) | UNIQUE | 用户手机号 |
+| age | INT | | 用户年龄 |
+| health_status | VARCHAR(200) | | 健康状态描述 |
+| walking_distance | INT | DEFAULT 500 | 偏好步行距离(米) |
+| rest_frequency | INT | DEFAULT 30 | 偏好休息频率(分钟) |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+| updated_at | DATETIME | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
+
+**索引设计:**
+- 主键: id
+- 唯一索引: openid, phone
+
+---
+
+### 2. 紧急联系人表 (emergency_contacts)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 联系人唯一标识 |
+| user_id | INT | FOREIGN KEY REFERENCES users(id), NOT NULL | 关联用户ID |
+| name | VARCHAR(50) | NOT NULL | 联系人姓名 |
+| phone | VARCHAR(20) | NOT NULL | 联系人手机号 |
+| relationship | VARCHAR(20) | NOT NULL | 与用户关系(如子女、亲属) |
+| is_default | TINYINT(1) | DEFAULT 0 | 是否默认联系人(0:否,1:是) |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+
+**索引设计:**
+- 主键: id
+- 外键索引: user_id
+
+---
+
+### 3. 行程表 (trips)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 行程唯一标识 |
+| user_id | INT | FOREIGN KEY REFERENCES users(id), NOT NULL | 关联用户ID |
+| origin | VARCHAR(100) | NOT NULL | 出发地 |
+| destination | VARCHAR(100) | NOT NULL | 目的地 |
+| start_date | DATE | NOT NULL | 出发日期 |
+| end_date | DATE | NOT NULL | 返回日期 |
+| route_details | TEXT | | 路线详情(JSON格式) |
+| status | VARCHAR(20) | DEFAULT 'pending' | 状态(pending/confirmed/completed/canceled) |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+| updated_at | DATETIME | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
+
+**索引设计:**
+- 主键: id
+- 外键索引: user_id
+- 普通索引: status, start_date
+
+---
+
+### 4. 酒店表 (hotels)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 酒店唯一标识 |
+| name | VARCHAR(100) | NOT NULL | 酒店名称 |
+| address | VARCHAR(255) | NOT NULL | 酒店地址 |
+| city | VARCHAR(50) | NOT NULL | 所在城市 |
+| phone | VARCHAR(20) | | 联系电话 |
+| price_per_night | DECIMAL(10,2) | NOT NULL | 每晚价格 |
+| rating | DECIMAL(3,1) | DEFAULT 0 | 评分(0-5) |
+| elderly_friendly | TINYINT(1) | DEFAULT 1 | 是否老年友好(0:否,1:是) |
+| facilities | TEXT | | 设施描述(JSON格式) |
+| images | TEXT | | 图片URL列表(JSON格式) |
+| description | TEXT | | 酒店描述 |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+| updated_at | DATETIME | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
+
+**索引设计:**
+- 主键: id
+- 普通索引: city, elderly_friendly, rating
+
+---
+
+### 5. 旅游团表 (tour_groups)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 旅游团唯一标识 |
+| name | VARCHAR(100) | NOT NULL | 旅游团名称 |
+| destination | VARCHAR(100) | NOT NULL | 目的地 |
+| start_date | DATE | NOT NULL | 出发日期 |
+| duration | INT | NOT NULL | 行程天数 |
+| price | DECIMAL(10,2) | NOT NULL | 价格 |
+| max_capacity | INT | NOT NULL | 最大人数 |
+| current_count | INT | DEFAULT 0 | 当前报名人数 |
+| description | TEXT | | 旅游团描述 |
+| itinerary | TEXT | | 行程安排(JSON格式) |
+| images | TEXT | | 图片URL列表(JSON格式) |
+| status | VARCHAR(20) | DEFAULT 'active' | 状态(active/inactive/ended) |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+| updated_at | DATETIME | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
+
+**索引设计:**
+- 主键: id
+- 普通索引: destination, start_date, status
+
+---
+
+### 6. 用户旅游团报名表 (user_tour_signups)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 报名记录唯一标识 |
+| user_id | INT | FOREIGN KEY REFERENCES users(id), NOT NULL | 关联用户ID |
+| tour_group_id | INT | FOREIGN KEY REFERENCES tour_groups(id), NOT NULL | 关联旅游团ID |
+| status | VARCHAR(20) | DEFAULT 'pending' | 报名状态(pending/confirmed/canceled) |
+| sign_up_time | DATETIME | DEFAULT CURRENT_TIMESTAMP | 报名时间 |
+
+**索引设计:**
+- 主键: id
+- 外键索引: user_id, tour_group_id
+- 复合唯一索引: (user_id, tour_group_id)
+
+---
+
+### 7. 收藏表 (favorites)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 收藏记录唯一标识 |
+| user_id | INT | FOREIGN KEY REFERENCES users(id), NOT NULL | 关联用户ID |
+| favorite_type | VARCHAR(20) | NOT NULL | 收藏类型(hotel/tour/trip) |
+| favorite_id | INT | NOT NULL | 被收藏对象ID |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 收藏时间 |
+
+**索引设计:**
+- 主键: id
+- 外键索引: user_id
+- 复合唯一索引: (user_id, favorite_type, favorite_id)
+
+---
+
+### 8. 消息表 (messages)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 消息唯一标识 |
+| title | VARCHAR(100) | NOT NULL | 消息标题 |
+| content | TEXT | NOT NULL | 消息内容 |
+| sender_id | INT | FOREIGN KEY REFERENCES admins(id) | 发送者(管理员ID) |
+| receiver_id | INT | FOREIGN KEY REFERENCES users(id) | 接收者(用户ID，NULL表示全体推送) |
+| is_broadcast | TINYINT(1) | DEFAULT 0 | 是否广播消息(0:否,1:是) |
+| is_read | TINYINT(1) | DEFAULT 0 | 是否已读(0:否,1:是) |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+
+**索引设计:**
+- 主键: id
+- 外键索引: sender_id, receiver_id
+- 普通索引: is_broadcast, is_read, created_at
+
+---
+
+### 9. 管理员表 (admins)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 管理员唯一标识 |
+| username | VARCHAR(50) | UNIQUE, NOT NULL | 管理员用户名 |
+| password_hash | VARCHAR(255) | NOT NULL | 密码哈希值 |
+| name | VARCHAR(50) | NOT NULL | 管理员姓名 |
+| phone | VARCHAR(20) | | 联系电话 |
+| role | VARCHAR(20) | DEFAULT 'admin' | 角色(admin/super_admin) |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+| updated_at | DATETIME | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
+
+**索引设计:**
+- 主键: id
+- 唯一索引: username
+
+---
+
+### 10. 系统设置表 (system_settings)
+
+| 字段名 | 数据类型 | 约束 | 说明 |
+| :--- | :--- | :--- | :--- |
+| id | INT | PRIMARY KEY, AUTO_INCREMENT | 设置唯一标识 |
+| setting_key | VARCHAR(50) | UNIQUE, NOT NULL | 设置键名 |
+| setting_value | TEXT | | 设置值 |
+| description | VARCHAR(200) | | 设置描述 |
+| created_at | DATETIME | DEFAULT CURRENT_TIMESTAMP | 创建时间 |
+| updated_at | DATETIME | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
+
+**索引设计:**
+- 主键: id
+- 唯一索引: setting_key
+
+---
+
+## 三、ER关系图说明
+
+```
+users 1:n emergency_contacts  (用户-紧急联系人)
+users 1:n trips              (用户-行程)
+users 1:n favorites          (用户-收藏)
+users 1:n user_tour_signups  (用户-旅游团报名)
+users 1:n messages           (用户-消息，接收者)
+admins 1:n messages          (管理员-消息，发送者)
+tour_groups 1:n user_tour_signups  (旅游团-报名记录)
+hotels 1:n favorites         (酒店-收藏)
+tour_groups 1:n favorites    (旅游团-收藏)
+trips 1:n favorites          (行程-收藏)
+```
+
+---
+
+## 四、主外键关系汇总
+
+| 表名 | 外键字段 | 关联表 | 关联字段 |
+| :--- | :--- | :--- | :--- |
+| emergency_contacts | user_id | users | id |
+| trips | user_id | users | id |
+| user_tour_signups | user_id | users | id |
+| user_tour_signups | tour_group_id | tour_groups | id |
+| favorites | user_id | users | id |
+| messages | sender_id | admins | id |
+| messages | receiver_id | users | id |
+
+---
+
+## 五、数据库初始化SQL示例
+
+```sql
+-- 创建数据库
+CREATE DATABASE IF NOT EXISTS anxinyou CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE anxinyou;
+
+-- 用户表
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    openid VARCHAR(100) UNIQUE NOT NULL,
+    nickname VARCHAR(50) NOT NULL,
+    avatar_url VARCHAR(255),
+    phone VARCHAR(20) UNIQUE,
+    age INT,
+    health_status VARCHAR(200),
+    walking_distance INT DEFAULT 500,
+    rest_frequency INT DEFAULT 30,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 紧急联系人表
+CREATE TABLE emergency_contacts (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    relationship VARCHAR(20) NOT NULL,
+    is_default TINYINT(1) DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 行程表
+CREATE TABLE trips (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    origin VARCHAR(100) NOT NULL,
+    destination VARCHAR(100) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    route_details TEXT,
+    status VARCHAR(20) DEFAULT 'pending',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 酒店表
+CREATE TABLE hotels (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    city VARCHAR(50) NOT NULL,
+    phone VARCHAR(20),
+    price_per_night DECIMAL(10,2) NOT NULL,
+    rating DECIMAL(3,1) DEFAULT 0,
+    elderly_friendly TINYINT(1) DEFAULT 1,
+    facilities TEXT,
+    images TEXT,
+    description TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 旅游团表
+CREATE TABLE tour_groups (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    destination VARCHAR(100) NOT NULL,
+    start_date DATE NOT NULL,
+    duration INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    max_capacity INT NOT NULL,
+    current_count INT DEFAULT 0,
+    description TEXT,
+    itinerary TEXT,
+    images TEXT,
+    status VARCHAR(20) DEFAULT 'active',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 用户旅游团报名表
+CREATE TABLE user_tour_signups (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    tour_group_id INT NOT NULL,
+    status VARCHAR(20) DEFAULT 'pending',
+    sign_up_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (tour_group_id) REFERENCES tour_groups(id) ON DELETE CASCADE,
+    UNIQUE KEY uk_user_tour (user_id, tour_group_id)
+);
+
+-- 收藏表
+CREATE TABLE favorites (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT NOT NULL,
+    favorite_type VARCHAR(20) NOT NULL,
+    favorite_id INT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    UNIQUE KEY uk_user_favorite (user_id, favorite_type, favorite_id)
+);
+
+-- 消息表
+CREATE TABLE messages (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(100) NOT NULL,
+    content TEXT NOT NULL,
+    sender_id INT,
+    receiver_id INT,
+    is_broadcast TINYINT(1) DEFAULT 0,
+    is_read TINYINT(1) DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (sender_id) REFERENCES admins(id) ON DELETE SET NULL,
+    FOREIGN KEY (receiver_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+-- 管理员表
+CREATE TABLE admins (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    name VARCHAR(50) NOT NULL,
+    phone VARCHAR(20),
+    role VARCHAR(20) DEFAULT 'admin',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- 系统设置表
+CREATE TABLE system_settings (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    setting_key VARCHAR(50) UNIQUE NOT NULL,
+    setting_value TEXT,
+    description VARCHAR(200),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+```
+
+---
+
+## 六、设计说明
+
+1. **表数量**: 共设计10张表，满足文档要求的≥8张表
+2. **主外键清晰**: 所有关联关系通过外键约束实现，支持级联删除
+3. **支持多表关联**: 可通过外键进行复杂查询
+4. **JSON字段**: 使用TEXT类型存储JSON格式数据，灵活存储复杂结构
+5. **索引优化**: 合理创建索引提升查询性能
+6. **权限控制**: 通过admins表和users表分离实现角色权限控制

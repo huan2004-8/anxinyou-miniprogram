@@ -1,0 +1,322 @@
+/* pages/hotel-detail/hotel-detail.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #F5F5F5;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-scroll {
+  flex: 1;
+}
+
+.hotel-image {
+  width: 100%;
+  height: 350rpx;
+}
+
+.hotel-header {
+  background-color: #FFFFFF;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.hotel-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.hotel-rating-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.stars {
+  color: #FFB800;
+  font-size: 26rpx;
+}
+
+.rating-score {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FFB800;
+  margin-left: 8rpx;
+}
+
+.review-count {
+  font-size: 24rpx;
+  color: #999999;
+  margin-left: 8rpx;
+}
+
+.hotel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  color: #2EB89B;
+  background-color: rgba(46, 184, 155, 0.1);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.price-section {
+  background: linear-gradient(135deg, #FF6B6B 0%, #EE5A5A 100%);
+  padding: 24rpx;
+  margin: 0 20rpx 20rpx 20rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: baseline;
+}
+
+.price-label {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-right: 10rpx;
+}
+
+.price-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.price-unit {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-left: 8rpx;
+}
+
+.info-card {
+  background-color: #FFFFFF;
+  margin: 0 20rpx 20rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+}
+
+.info-icon {
+  font-size: 28rpx;
+  margin-right: 10rpx;
+}
+
+.info-text {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.section {
+  background-color: #FFFFFF;
+  margin: 0 20rpx 20rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.section-content {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.8;
+}
+
+.facilities-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.facility-item {
+  width: calc(33.33% - 14rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #F5F5F5;
+  border-radius: 12rpx;
+}
+
+.facility-icon {
+  font-size: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.facility-name {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.elderly-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.elderly-item {
+  display: flex;
+  align-items: center;
+  background-color: rgba(46, 184, 155, 0.1);
+  padding: 12rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.elderly-icon {
+  font-size: 24rpx;
+  color: #2EB89B;
+  margin-right: 8rpx;
+}
+
+.elderly-text {
+  font-size: 24rpx;
+  color: #2EB89B;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.review-item {
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #F0F0F0;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.reviewer-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewer-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.review-date {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.review-stars {
+  color: #FFB800;
+  font-size: 24rpx;
+}
+
+.review-content {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+}
+
+.bottom-space {
+  height: 120rpx;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #FFFFFF;
+  padding: 16rpx 20rpx;
+  display: flex;
+  gap: 16rpx;
+  box-shadow: 0 -4rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.collect-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  background-color: #F5F5F5;
+  border-radius: 12rpx;
+}
+
+.collect-icon {
+  font-size: 32rpx;
+  margin-bottom: 6rpx;
+}
+
+.collect-text {
+  font-size: 22rpx;
+  color: #666666;
+}
+
+.phone-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  background-color: #F5F5F5;
+  border-radius: 12rpx;
+}
+
+.phone-icon {
+  font-size: 32rpx;
+  margin-bottom: 6rpx;
+}
+
+.phone-text {
+  font-size: 22rpx;
+  color: #666666;
+}
+
+.book-btn {
+  flex: 2;
+  background: linear-gradient(135deg, #2EB89B 0%, #1A9A7F 100%);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+}

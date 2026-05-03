@@ -1,0 +1,136 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 'subway' ? 'active' : ''}}" bindtap="switchTab" data-tab="subway">
+      <text class="tab-text">地铁</text>
+    </view>
+    <view class="tab-item {{currentTab === 'bus' ? 'active' : ''}}" bindtap="switchTab" data-tab="bus">
+      <text class="tab-text">公交</text>
+    </view>
+  </view>
+
+  <view class="content-area">
+    <view class="function-list">
+      <view wx:if="{{currentTab === 'subway'}}" class="function-item" bindtap="goToSubwayMap">
+        <view class="function-icon subway-icon">
+          <text style="font-size: 40rpx;">🗺️</text>
+        </view>
+        <text class="function-text">地铁路线图</text>
+        <text class="function-arrow">›</text>
+      </view>
+      <view wx:if="{{currentTab === 'subway'}}" class="function-item" bindtap="goToRealTimeSubway">
+        <view class="function-icon train-icon">
+          <text style="font-size: 40rpx;">🚇</text>
+        </view>
+        <text class="function-text">实时地铁</text>
+        <text class="function-arrow">›</text>
+      </view>
+      <view wx:if="{{currentTab === 'subway'}}" class="function-item" bindtap="goToRouteNavigation">
+        <view class="function-icon nav-icon">
+          <text style="font-size: 40rpx;">🧭</text>
+        </view>
+        <text class="function-text">路线导航</text>
+        <text class="function-arrow">›</text>
+      </view>
+
+      <view wx:if="{{currentTab === 'bus'}}" class="function-item" bindtap="goToBusMap">
+        <view class="function-icon bus-icon">
+          <text style="font-size: 40rpx;">🗺️</text>
+        </view>
+        <text class="function-text">公交线路图</text>
+        <text class="function-arrow">›</text>
+      </view>
+      <view wx:if="{{currentTab === 'bus'}}" class="function-item" bindtap="goToRealTimeBus">
+        <view class="function-icon bus-icon2">
+          <text style="font-size: 40rpx;">🚌</text>
+        </view>
+        <text class="function-text">实时公交</text>
+        <text class="function-arrow">›</text>
+      </view>
+      <view wx:if="{{currentTab === 'bus'}}" class="function-item" bindtap="goToBusNavigation">
+        <view class="function-icon nav-icon">
+          <text style="font-size: 40rpx;">🧭</text>
+        </view>
+        <text class="function-text">公交导航</text>
+        <text class="function-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">{{currentTab === 'subway' ? '地铁出行小贴士' : '公交出行小贴士'}}</view>
+      <view class="tips-list">
+        <view wx:if="{{currentTab === 'subway'}}" class="tip-item">
+          <text class="tip-icon">⚠️</text>
+          <text class="tip-text">地铁内请注意站台与列车之间的空隙</text>
+        </view>
+        <view wx:if="{{currentTab === 'subway'}}" class="tip-item">
+          <text class="tip-icon">🚇</text>
+          <text class="tip-text">候车时请排队等候，先下后上</text>
+        </view>
+        <view wx:if="{{currentTab === 'subway'}}" class="tip-item">
+          <text class="tip-icon">📱</text>
+          <text class="tip-text">乘坐地铁时请保管好随身物品</text>
+        </view>
+        <view wx:if="{{currentTab === 'subway'}}" class="tip-item">
+          <text class="tip-icon">⏰</text>
+          <text class="tip-text">注意末班车时间，合理安排出行</text>
+        </view>
+
+        <view wx:if="{{currentTab === 'bus'}}" class="tip-item">
+          <text class="tip-icon">⚠️</text>
+          <text class="tip-text">上下公交车时请注意车辆与站台的距离</text>
+        </view>
+        <view wx:if="{{currentTab === 'bus'}}" class="tip-item">
+          <text class="tip-icon">🚌</text>
+          <text class="tip-text">上车后请尽快找到座位或扶手站稳</text>
+        </view>
+        <view wx:if="{{currentTab === 'bus'}}" class="tip-item">
+          <text class="tip-icon">💰</text>
+          <text class="tip-text">乘车前请准备好零钱或乘车卡</text>
+        </view>
+        <view wx:if="{{currentTab === 'bus'}}" class="tip-item">
+          <text class="tip-icon">📍</text>
+          <text class="tip-text">提前准备下车，到站前请按铃</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="quick-access">
+      <view class="section-title">{{currentTab === 'subway' ? '地铁快捷查询' : '公交快捷查询'}}</view>
+      <view class="quick-grid">
+        <view wx:if="{{currentTab === 'subway'}}" class="quick-item" bindtap="searchSubwayStation">
+          <text class="quick-icon">🔍</text>
+          <text class="quick-text">站点查询</text>
+        </view>
+        <view wx:if="{{currentTab === 'subway'}}" class="quick-item" bindtap="searchSubwayLine">
+          <text class="quick-icon">📋</text>
+          <text class="quick-text">线路查询</text>
+        </view>
+        <view wx:if="{{currentTab === 'subway'}}" class="quick-item" bindtap="searchSubwayTransfer">
+          <text class="quick-icon">🔄</text>
+          <text class="quick-text">换乘查询</text>
+        </view>
+        <view wx:if="{{currentTab === 'subway'}}" class="quick-item" bindtap="searchSubwaySchedule">
+          <text class="quick-icon">⏱️</text>
+          <text class="quick-text">时刻表</text>
+        </view>
+
+        <view wx:if="{{currentTab === 'bus'}}" class="quick-item" bindtap="searchBusLine">
+          <text class="quick-icon">🔍</text>
+          <text class="quick-text">线路查询</text>
+        </view>
+        <view wx:if="{{currentTab === 'bus'}}" class="quick-item" bindtap="searchBusStation">
+          <text class="quick-icon">📍</text>
+          <text class="quick-text">站点查询</text>
+        </view>
+        <view wx:if="{{currentTab === 'bus'}}" class="quick-item" bindtap="searchBusTransfer">
+          <text class="quick-icon">🔄</text>
+          <text class="quick-text">换乘方案</text>
+        </view>
+        <view wx:if="{{currentTab === 'bus'}}" class="quick-item" bindtap="searchBusSchedule">
+          <text class="quick-icon">⏱️</text>
+          <text class="quick-text">发车时间</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

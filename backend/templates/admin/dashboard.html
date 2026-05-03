@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安心游后台管理系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+        }
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .sidebar button {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .sidebar button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .sidebar button.logout {
+            margin-top: auto;
+            background: rgba(244, 67, 54, 0.8);
+        }
+        .sidebar button.logout:hover {
+            background: rgba(244, 67, 54, 1);
+        }
+        .sidebar .menu-section {
+            margin-bottom: 20px;
+        }
+        .sidebar .menu-section-title {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        .content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 30px;
+            background: #f5f5f5;
+            min-height: 100vh;
+        }
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .content-header h1 {
+            color: #333;
+            font-size: 24px;
+        }
+        .btn-add {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+        .btn-add:hover {
+            transform: translateY(-2px);
+        }
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+        th {
+            background: #f8f9fa;
+            color: #666;
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+        .btn-edit {
+            padding: 5px 10px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        .btn-delete {
+            padding: 5px 10px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 18px;
+        }
+        .modal-content input, .modal-content select, .modal-content textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .modal-content textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .modal-content input:focus, .modal-content select:focus, .modal-content textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .modal-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-save {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+        .toggle-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .toggle-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>安心游管理</h2>
+        
+        <div class="menu-section">
+            <div class="menu-section-title">用户管理</div>
+            <button onclick="loadUsers()">用户列表</button>
+            <button onclick="loadEmergencyContacts()">紧急联系人</button>
+        </div>
+        
+        <div class="menu-section">
+            <div class="menu-section-title">产品管理</div>
+            <button onclick="loadHotels()">酒店管理</button>
+            <button onclick="loadTourGroups()">旅游团管理</button>
+        </div>
+        
+        <div class="menu-section">
+            <div class="menu-section-title">订单管理</div>
+            <button onclick="loadTrips()">行程订单</button>
+            <button onclick="loadSignups()">报名记录</button>
+        </div>
+        
+        <div class="menu-section">
+            <div class="menu-section-title">内容管理</div>
+            <button onclick="loadFavorites()">收藏管理</button>
+            <button onclick="loadMessages()">消息管理</button>
+        </div>
+        
+        <button class="logout" onclick="logout()">退出登录</button>
+    </div>
+
+    <div class="content">
+        <div class="content-header">
+            <h1 id="pageTitle">用户管理</h1>
+            <button class="btn-add" onclick="showAddModal()">添加</button>
+        </div>
+        
+        <div class="table-container">
+            <table id="mainTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>昵称</th>
+                        <th>手机号</th>
+                        <th>年龄</th>
+                        <th>健康状态</th>
+                        <th>步行距离</th>
+                        <th>休息频率</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">添加用户</h3>
+            <input type="hidden" id="userId">
+            <input type="text" id="nickname" placeholder="昵称" required>
+            <input type="text" id="phone" placeholder="手机号">
+            <input type="number" id="age" placeholder="年龄">
+            <input type="text" id="healthStatus" placeholder="健康状态">
+            <input type="number" id="walkingDistance" placeholder="步行距离(米)" value="500">
+            <input type="number" id="restFrequency" placeholder="休息频率(分钟)" value="30">
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal()">取消</button>
+                <button class="btn-save" onclick="saveUser()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <h3 id="contactModalTitle">添加紧急联系人</h3>
+            <input type="hidden" id="contactId">
+            <select id="contactUserId" required>
+                <option value="">请选择用户</option>
+            </select>
+            <input type="text" id="contactName" placeholder="联系人姓名" required>
+            <input type="text" id="contactPhone" placeholder="联系电话" required>
+            <input type="text" id="contactRelationship" placeholder="与用户关系" required>
+            <label style="display: flex; align-items: center; margin-bottom: 15px;">
+                <input type="checkbox" id="contactIsDefault" style="margin-right: 10px;">
+                <span>设为默认联系人</span>
+            </label>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeContactModal()">取消</button>
+                <button class="btn-save" onclick="saveContact()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="hotelModal">
+        <div class="modal-content">
+            <h3 id="hotelModalTitle">添加酒店</h3>
+            <input type="hidden" id="hotelId">
+            <input type="text" id="hotelName" placeholder="酒店名称" required>
+            <input type="text" id="hotelAddress" placeholder="酒店地址" required>
+            <input type="text" id="hotelCity" placeholder="所在城市" required>
+            <input type="text" id="hotelPhone" placeholder="联系电话">
+            <input type="number" step="0.01" id="hotelPrice" placeholder="每晚价格" required>
+            <input type="number" step="0.1" id="hotelRating" placeholder="评分(0-5)" value="0">
+            <label style="display: flex; align-items: center; margin-bottom: 15px;">
+                <input type="checkbox" id="hotelElderlyFriendly" checked style="margin-right: 10px;">
+                <span>老年友好</span>
+            </label>
+            <textarea id="hotelFacilities" placeholder="设施描述"></textarea>
+            <textarea id="hotelDescription" placeholder="酒店描述"></textarea>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeHotelModal()">取消</button>
+                <button class="btn-save" onclick="saveHotel()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="tourModal">
+        <div class="modal-content">
+            <h3 id="tourModalTitle">添加旅游团</h3>
+            <input type="hidden" id="tourId">
+            <input type="text" id="tourName" placeholder="旅游团名称" required>
+            <input type="text" id="tourDestination" placeholder="目的地" required>
+            <input type="date" id="tourStartDate" required>
+            <input type="number" id="tourDuration" placeholder="行程天数" required>
+            <input type="number" step="0.01" id="tourPrice" placeholder="价格" required>
+            <input type="number" id="tourMaxCapacity" placeholder="最大人数" required>
+            <textarea id="tourDescription" placeholder="旅游团描述"></textarea>
+            <textarea id="tourItinerary" placeholder="行程安排"></textarea>
+            <select id="tourStatus">
+                <option value="active">进行中</option>
+                <option value="finished">已结束</option>
+            </select>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeTourModal()">取消</button>
+                <button class="btn-save" onclick="saveTour()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('adminToken');
+        const justLoggedIn = sessionStorage.getItem('justLoggedIn');
+        
+        if (!token) {
+            window.location.href = '/admin/login';
+        } else if (!justLoggedIn) {
+            localStorage.removeItem('adminToken');
+            window.location.href = '/admin/login';
+        } else {
+            sessionStorage.removeItem('justLoggedIn');
+        }
+
+        async function loadUsers() {
+            document.getElementById('pageTitle').textContent = '用户列表';
+            document.querySelector('.btn-add').style.display = 'block';
+            document.querySelector('.btn-add').onclick = showAddModal;
+            
+            const headers = ['ID', '昵称', '手机号', '年龄', '健康状态', '步行距离', '休息频率', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.users && data.users.length > 0) {
+                data.users.forEach(user => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.nickname || '-'}</td>
+                        <td>${user.phone || '-'}</td>
+                        <td>${user.age || '-'}</td>
+                        <td>${user.health_status || '-'}</td>
+                        <td>${user.walking_distance || 500}米</td>
+                        <td>${user.rest_frequency || 30}分钟</td>
+                        <td>
+                            <button class="btn-edit" onclick="editUser(${user.id})">编辑</button>
+                            <button class="btn-delete" onclick="deleteUser(${user.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-data">暂无用户数据</td></tr>';
+            }
+        }
+
+        async function loadEmergencyContacts() {
+            document.getElementById('pageTitle').textContent = '紧急联系人管理';
+            document.querySelector('.btn-add').style.display = 'block';
+            document.querySelector('.btn-add').onclick = showAddContactModal;
+            
+            const headers = ['ID', '用户昵称', '联系人姓名', '联系电话', '关系', '是否默认', '创建时间', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/emergency-contacts', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.contacts && data.contacts.length > 0) {
+                data.contacts.forEach(contact => {
+                    const createdAt = contact.created_at ? new Date(contact.created_at).toLocaleString() : '-';
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${contact.id}</td>
+                        <td>${contact.user_nickname || '-'}</td>
+                        <td>${contact.name || '-'}</td>
+                        <td>${contact.phone || '-'}</td>
+                        <td>${contact.relationship || '-'}</td>
+                        <td>${contact.is_default ? '是' : '否'}</td>
+                        <td>${createdAt}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editContact(${contact.id})">编辑</button>
+                            <button class="btn-delete" onclick="deleteContact(${contact.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-data">暂无紧急联系人数据</td></tr>';
+            }
+        }
+
+        async function loadHotels() {
+            document.getElementById('pageTitle').textContent = '酒店管理';
+            document.querySelector('.btn-add').style.display = 'block';
+            document.querySelector('.btn-add').onclick = showAddHotelModal;
+            
+            const headers = ['ID', '酒店名称', '地址', '城市', '电话', '价格', '评分', '老年友好', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/hotels', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.hotels && data.hotels.length > 0) {
+                data.hotels.forEach(hotel => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${hotel.id}</td>
+                        <td>${hotel.name || '-'}</td>
+                        <td>${hotel.address || '-'}</td>
+                        <td>${hotel.city || '-'}</td>
+                        <td>${hotel.phone || '-'}</td>
+                        <td>¥${hotel.price_per_night || 0}</td>
+                        <td>${hotel.rating || 0}</td>
+                        <td>${hotel.elderly_friendly ? '是' : '否'}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editHotel(${hotel.id})">编辑</button>
+                            <button class="btn-delete" onclick="deleteHotel(${hotel.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="9" class="no-data">暂无酒店数据</td></tr>';
+            }
+        }
+
+        async function loadTourGroups() {
+            document.getElementById('pageTitle').textContent = '旅游团管理';
+            document.querySelector('.btn-add').style.display = 'block';
+            document.querySelector('.btn-add').onclick = showAddTourModal;
+            
+            const headers = ['ID', '旅游团名称', '目的地', '出发日期', '天数', '价格', '人数', '状态', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/tour-groups', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.tour_groups && data.tour_groups.length > 0) {
+                data.tour_groups.forEach(tour => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${tour.id}</td>
+                        <td>${tour.name || '-'}</td>
+                        <td>${tour.destination || '-'}</td>
+                        <td>${tour.start_date || '-'}</td>
+                        <td>${tour.duration || 0}天</td>
+                        <td>¥${tour.price || 0}</td>
+                        <td>${tour.current_count || 0}/${tour.max_capacity || 0}</td>
+                        <td>${tour.status === 'active' ? '进行中' : '已结束'}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editTour(${tour.id})">编辑</button>
+                            <button class="btn-delete" onclick="deleteTour(${tour.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="9" class="no-data">暂无旅游团数据</td></tr>';
+            }
+        }
+
+        async function loadTrips() {
+            document.getElementById('pageTitle').textContent = '行程订单';
+            document.querySelector('.btn-add').style.display = 'none';
+            
+            const headers = ['ID', '用户', '出发地', '目的地', '出发日期', '返回日期', '状态', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/trips', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.trips && data.trips.length > 0) {
+                data.trips.forEach(trip => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${trip.id}</td>
+                        <td>${trip.user_nickname || '未知用户'}</td>
+                        <td>${trip.origin || '-'}</td>
+                        <td>${trip.destination || '-'}</td>
+                        <td>${trip.start_date || '-'}</td>
+                        <td>${trip.end_date || '-'}</td>
+                        <td>${getStatusText(trip.status)}</td>
+                        <td>
+                            <button class="btn-delete" onclick="deleteTrip(${trip.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="8" class="no-data">暂无行程订单</td></tr>';
+            }
+        }
+
+        async function loadSignups() {
+            document.getElementById('pageTitle').textContent = '报名记录';
+            document.querySelector('.btn-add').style.display = 'none';
+            
+            const headers = ['ID', '用户', '旅游团', '报名时间', '状态', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/signups', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.signups && data.signups.length > 0) {
+                data.signups.forEach(signup => {
+                    const signUpTime = signup.sign_up_time ? new Date(signup.sign_up_time).toLocaleString() : '-';
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${signup.id}</td>
+                        <td>${signup.user_nickname || '未知用户'}</td>
+                        <td>${signup.tour_name || '未知旅游团'}</td>
+                        <td>${signUpTime}</td>
+                        <td>${getSignupStatusText(signup.status)}</td>
+                        <td>
+                            <button class="btn-edit" onclick="updateSignupStatus(${signup.id})">修改状态</button>
+                            <button class="btn-delete" onclick="deleteSignup(${signup.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">暂无报名记录</td></tr>';
+            }
+        }
+
+        async function loadFavorites() {
+            document.getElementById('pageTitle').textContent = '收藏管理';
+            document.querySelector('.btn-add').style.display = 'none';
+            
+            const headers = ['ID', '用户', '收藏类型', '收藏ID', '收藏时间', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/favorites', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.favorites && data.favorites.length > 0) {
+                data.favorites.forEach(fav => {
+                    const createdAt = fav.created_at ? new Date(fav.created_at).toLocaleString() : '-';
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${fav.id}</td>
+                        <td>${fav.user_nickname || '未知用户'}</td>
+                        <td>${fav.favorite_type === 'hotel' ? '酒店' : '旅游团'}</td>
+                        <td>${fav.favorite_id || '-'}</td>
+                        <td>${createdAt}</td>
+                        <td>
+                            <button class="btn-delete" onclick="deleteFavorite(${fav.id})">取消收藏</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">暂无收藏记录</td></tr>';
+            }
+        }
+
+        async function loadMessages() {
+            document.getElementById('pageTitle').textContent = '消息管理';
+            document.querySelector('.btn-add').style.display = 'block';
+            document.querySelector('.btn-add').onclick = showAddMessageModal;
+            
+            const headers = ['ID', '标题', '内容', '类型', '状态', '创建时间', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/messages', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.messages && data.messages.length > 0) {
+                data.messages.forEach(msg => {
+                    const createdAt = msg.created_at ? new Date(msg.created_at).toLocaleString() : '-';
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${msg.id}</td>
+                        <td>${msg.title || '-'}</td>
+                        <td>${msg.content ? msg.content.substring(0, 30) + '...' : '-'}</td>
+                        <td>${msg.is_broadcast ? '广播消息' : '个人消息'}</td>
+                        <td>${msg.is_read ? '已读' : '未读'}</td>
+                        <td>${createdAt}</td>
+                        <td>
+                            <button class="btn-delete" onclick="deleteMessage(${msg.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="7" class="no-data">暂无消息</td></tr>';
+            }
+        }
+
+        function setTableHeaders(headers) {
+            const thead = document.querySelector('#mainTable thead tr');
+            thead.innerHTML = headers.map(h => `<th>${h}</th>`).join('');
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': '待确认',
+                'booked': '已预订',
+                'ongoing': '进行中',
+                'completed': '已完成',
+                'cancelled': '已取消'
+            };
+            return statusMap[status] || status;
+        }
+
+        function getSignupStatusText(status) {
+            const statusMap = {
+                'pending': '待确认',
+                'confirmed': '已确认',
+                'cancelled': '已取消'
+            };
+            return statusMap[status] || status;
+        }
+
+        function showAddModal() {
+            document.getElementById('modalTitle').textContent = '添加用户';
+            document.getElementById('userId').value = '';
+            document.getElementById('nickname').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('age').value = '';
+            document.getElementById('healthStatus').value = '';
+            document.getElementById('walkingDistance').value = '500';
+            document.getElementById('restFrequency').value = '30';
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        async function editUser(id) {
+            const response = await fetch(`/admin/users/${id}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const user = await response.json();
+            
+            document.getElementById('modalTitle').textContent = '编辑用户';
+            document.getElementById('userId').value = user.id;
+            document.getElementById('nickname').value = user.nickname || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('age').value = user.age || '';
+            document.getElementById('healthStatus').value = user.health_status || '';
+            document.getElementById('walkingDistance').value = user.walking_distance || '500';
+            document.getElementById('restFrequency').value = user.rest_frequency || '30';
+            document.getElementById('userModal').style.display = 'flex';
+        }
+
+        async function saveUser() {
+            const id = document.getElementById('userId').value;
+            const data = {
+                nickname: document.getElementById('nickname').value,
+                phone: document.getElementById('phone').value,
+                age: document.getElementById('age').value,
+                health_status: document.getElementById('healthStatus').value,
+                walking_distance: document.getElementById('walkingDistance').value,
+                rest_frequency: document.getElementById('restFrequency').value
+            };
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/admin/users/${id}` : '/admin/users';
+
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                closeModal();
+                loadUsers();
+            } else {
+                alert('保存失败');
+            }
+        }
+
+        async function deleteUser(id) {
+            if (confirm('确定要删除该用户吗？')) {
+                const response = await fetch(`/admin/users/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadUsers();
+                else alert('删除失败');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('userModal').style.display = 'none';
+        }
+
+        async function showAddContactModal() {
+            document.getElementById('contactModalTitle').textContent = '添加紧急联系人';
+            document.getElementById('contactId').value = '';
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactPhone').value = '';
+            document.getElementById('contactRelationship').value = '';
+            document.getElementById('contactIsDefault').checked = false;
+            await loadUsersForContactModal();
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        async function loadUsersForContactModal() {
+            const select = document.getElementById('contactUserId');
+            select.innerHTML = '<option value="">请选择用户</option>';
+            const response = await fetch('/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            if (data.users && data.users.length > 0) {
+                data.users.forEach(user => {
+                    const option = document.createElement('option');
+                    option.value = user.id;
+                    option.textContent = user.nickname;
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        async function editContact(id) {
+            const response = await fetch(`/admin/emergency-contacts/${id}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const contact = await response.json();
+            
+            document.getElementById('contactModalTitle').textContent = '编辑紧急联系人';
+            document.getElementById('contactId').value = contact.id;
+            await loadUsersForContactModal();
+            document.getElementById('contactUserId').value = contact.user_id;
+            document.getElementById('contactName').value = contact.name || '';
+            document.getElementById('contactPhone').value = contact.phone || '';
+            document.getElementById('contactRelationship').value = contact.relationship || '';
+            document.getElementById('contactIsDefault').checked = contact.is_default || false;
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        async function saveContact() {
+            const id = document.getElementById('contactId').value;
+            const data = {
+                user_id: document.getElementById('contactUserId').value,
+                name: document.getElementById('contactName').value,
+                phone: document.getElementById('contactPhone').value,
+                relationship: document.getElementById('contactRelationship').value,
+                is_default: document.getElementById('contactIsDefault').checked
+            };
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/admin/emergency-contacts/${id}` : '/admin/emergency-contacts';
+
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                closeContactModal();
+                loadEmergencyContacts();
+            } else {
+                alert('保存失败');
+            }
+        }
+
+        async function deleteContact(id) {
+            if (confirm('确定要删除该紧急联系人吗？')) {
+                const response = await fetch(`/admin/emergency-contacts/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadEmergencyContacts();
+                else alert('删除失败');
+            }
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        function showAddHotelModal() {
+            document.getElementById('hotelModalTitle').textContent = '添加酒店';
+            document.getElementById('hotelId').value = '';
+            document.getElementById('hotelName').value = '';
+            document.getElementById('hotelAddress').value = '';
+            document.getElementById('hotelCity').value = '';
+            document.getElementById('hotelPhone').value = '';
+            document.getElementById('hotelPrice').value = '';
+            document.getElementById('hotelRating').value = '0';
+            document.getElementById('hotelElderlyFriendly').checked = true;
+            document.getElementById('hotelFacilities').value = '';
+            document.getElementById('hotelDescription').value = '';
+            document.getElementById('hotelModal').style.display = 'flex';
+        }
+
+        async function editHotel(id) {
+            const response = await fetch(`/admin/hotels/${id}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const hotel = await response.json();
+            
+            document.getElementById('hotelModalTitle').textContent = '编辑酒店';
+            document.getElementById('hotelId').value = hotel.id;
+            document.getElementById('hotelName').value = hotel.name || '';
+            document.getElementById('hotelAddress').value = hotel.address || '';
+            document.getElementById('hotelCity').value = hotel.city || '';
+            document.getElementById('hotelPhone').value = hotel.phone || '';
+            document.getElementById('hotelPrice').value = hotel.price_per_night || '';
+            document.getElementById('hotelRating').value = hotel.rating || '0';
+            document.getElementById('hotelElderlyFriendly').checked = hotel.elderly_friendly || false;
+            document.getElementById('hotelFacilities').value = hotel.facilities || '';
+            document.getElementById('hotelDescription').value = hotel.description || '';
+            document.getElementById('hotelModal').style.display = 'flex';
+        }
+
+        async function saveHotel() {
+            const id = document.getElementById('hotelId').value;
+            const data = {
+                name: document.getElementById('hotelName').value,
+                address: document.getElementById('hotelAddress').value,
+                city: document.getElementById('hotelCity').value,
+                phone: document.getElementById('hotelPhone').value,
+                price_per_night: document.getElementById('hotelPrice').value,
+                rating: document.getElementById('hotelRating').value,
+                elderly_friendly: document.getElementById('hotelElderlyFriendly').checked,
+                facilities: document.getElementById('hotelFacilities').value,
+                description: document.getElementById('hotelDescription').value
+            };
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/admin/hotels/${id}` : '/admin/hotels';
+
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                closeHotelModal();
+                loadHotels();
+            } else {
+                alert('保存失败');
+            }
+        }
+
+        async function deleteHotel(id) {
+            if (confirm('确定要删除该酒店吗？')) {
+                const response = await fetch(`/admin/hotels/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadHotels();
+                else alert('删除失败');
+            }
+        }
+
+        function closeHotelModal() {
+            document.getElementById('hotelModal').style.display = 'none';
+        }
+
+        function showAddTourModal() {
+            document.getElementById('tourModalTitle').textContent = '添加旅游团';
+            document.getElementById('tourId').value = '';
+            document.getElementById('tourName').value = '';
+            document.getElementById('tourDestination').value = '';
+            document.getElementById('tourStartDate').value = '';
+            document.getElementById('tourDuration').value = '';
+            document.getElementById('tourPrice').value = '';
+            document.getElementById('tourMaxCapacity').value = '';
+            document.getElementById('tourDescription').value = '';
+            document.getElementById('tourItinerary').value = '';
+            document.getElementById('tourStatus').value = 'active';
+            document.getElementById('tourModal').style.display = 'flex';
+        }
+
+        async function editTour(id) {
+            const response = await fetch(`/admin/tour-groups/${id}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const tour = await response.json();
+            
+            document.getElementById('tourModalTitle').textContent = '编辑旅游团';
+            document.getElementById('tourId').value = tour.id;
+            document.getElementById('tourName').value = tour.name || '';
+            document.getElementById('tourDestination').value = tour.destination || '';
+            document.getElementById('tourStartDate').value = tour.start_date || '';
+            document.getElementById('tourDuration').value = tour.duration || '';
+            document.getElementById('tourPrice').value = tour.price || '';
+            document.getElementById('tourMaxCapacity').value = tour.max_capacity || '';
+            document.getElementById('tourDescription').value = tour.description || '';
+            document.getElementById('tourItinerary').value = tour.itinerary || '';
+            document.getElementById('tourStatus').value = tour.status || 'active';
+            document.getElementById('tourModal').style.display = 'flex';
+        }
+
+        async function saveTour() {
+            const id = document.getElementById('tourId').value;
+            const data = {
+                name: document.getElementById('tourName').value,
+                destination: document.getElementById('tourDestination').value,
+                start_date: document.getElementById('tourStartDate').value,
+                duration: document.getElementById('tourDuration').value,
+                price: document.getElementById('tourPrice').value,
+                max_capacity: document.getElementById('tourMaxCapacity').value,
+                description: document.getElementById('tourDescription').value,
+                itinerary: document.getElementById('tourItinerary').value,
+                status: document.getElementById('tourStatus').value
+            };
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/admin/tour-groups/${id}` : '/admin/tour-groups';
+
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                closeTourModal();
+                loadTourGroups();
+            } else {
+                alert('保存失败');
+            }
+        }
+
+        async function deleteTour(id) {
+            if (confirm('确定要删除该旅游团吗？')) {
+                const response = await fetch(`/admin/tour-groups/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadTourGroups();
+                else alert('删除失败');
+            }
+        }
+
+        function closeTourModal() {
+            document.getElementById('tourModal').style.display = 'none';
+        }
+
+        async function deleteTrip(id) {
+            if (confirm('确定要删除该行程订单吗？')) {
+                const response = await fetch(`/admin/trips/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadTrips();
+                else alert('删除失败');
+            }
+        }
+
+        async function updateSignupStatus(id) {
+            const status = prompt('请输入新状态 (pending/confirmed/cancelled)');
+            if (status) {
+                const response = await fetch(`/admin/signups/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: status })
+                });
+                if (response.ok) loadSignups();
+                else alert('更新失败');
+            }
+        }
+
+        async function deleteSignup(id) {
+            if (confirm('确定要删除该报名记录吗？')) {
+                const response = await fetch(`/admin/signups/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadSignups();
+                else alert('删除失败');
+            }
+        }
+
+        async function deleteFavorite(id) {
+            if (confirm('确定要取消该收藏吗？')) {
+                const response = await fetch(`/admin/favorites/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadFavorites();
+                else alert('操作失败');
+            }
+        }
+
+        function showAddMessageModal() {
+            if (!confirm('确定要发送广播消息吗？')) return;
+            const title = prompt('请输入消息标题');
+            const content = prompt('请输入消息内容');
+            if (title && content) {
+                sendMessage(title, content);
+            }
+        }
+
+        async function sendMessage(title, content) {
+            const response = await fetch('/admin/messages', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, content, is_broadcast: true })
+            });
+            if (response.ok) loadMessages();
+            else alert('发送失败');
+        }
+
+        async function deleteMessage(id) {
+            if (confirm('确定要删除该消息吗？')) {
+                const response = await fetch(`/admin/messages/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadMessages();
+                else alert('删除失败');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            window.location.href = '/admin/login';
+        }
+
+        loadUsers();
+
+        document.getElementById('userModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('userModal')) closeModal();
+        });
+        document.getElementById('contactModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('contactModal')) closeContactModal();
+        });
+        document.getElementById('hotelModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('hotelModal')) closeHotelModal();
+        });
+        document.getElementById('tourModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('tourModal')) closeTourModal();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <view class="avatar" bindtap="viewAvatar">
+        <image wx:if="{{userInfo.avatar_url}}" class="avatar-img" src="{{userInfo.avatar_url}}" mode="aspectFill"></image>
+        <view wx:else class="avatar-default">
+          <text class="avatar-text">{{userInfo.nickname && userInfo.nickname.charAt(0) || 'A'}}</text>
+        </view>
+      </view>
+      <view class="edit-btn" bindtap="editProfile">编辑资料</view>
+    </view>
+    <view class="user-info">
+      <text class="user-name">{{userInfo.nickname || '未设置'}}</text>
+      <text class="user-id">ID: {{userInfo.id}}</text>
+      <text class="user-phone">{{userInfo.phone || '未绑定手机号'}}</text>
+    </view>
+    <view class="menu-row">
+      <view class="menu-item" bindtap="goToFavorites">
+        <view class="menu-icon favorite-icon">
+          <text>♥</text>
+        </view>
+        <text class="menu-text">我的收藏</text>
+      </view>
+      <view class="menu-item" bindtap="goToJourney">
+        <view class="menu-icon journey-icon">
+          <text>✦</text>
+        </view>
+        <text class="menu-text">我的旅程</text>
+      </view>
+      <view class="menu-item" bindtap="goToSignups">
+        <view class="menu-icon signup-icon">
+          <text>✓</text>
+        </view>
+        <text class="menu-text">我的报名</text>
+      </view>
+      <view class="menu-item" bindtap="goToMessages">
+        <view class="menu-icon message-icon">
+          <text>☰</text>
+        </view>
+        <text class="menu-text">消息</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="user-detail-section">
+    <view class="detail-item">
+      <view class="detail-icon">🎂</view>
+      <view class="detail-content">
+        <text class="detail-label">年龄</text>
+        <text class="detail-value">{{userInfo.age || '未设置'}} 岁</text>
+      </view>
+    </view>
+    <view class="detail-item">
+      <view class="detail-icon">❤️</view>
+      <view class="detail-content">
+        <text class="detail-label">健康状态</text>
+        <text class="detail-value">{{userInfo.health_status || '良好'}}</text>
+      </view>
+    </view>
+    <view class="detail-item">
+      <view class="detail-icon">🚶</view>
+      <view class="detail-content">
+        <text class="detail-label">步行距离偏好</text>
+        <text class="detail-value">{{userInfo.walking_distance || 500}} 米</text>
+      </view>
+    </view>
+    <view class="detail-item">
+      <view class="detail-icon">⏱️</view>
+      <view class="detail-content">
+        <text class="detail-label">休息频率</text>
+        <text class="detail-value">每 {{userInfo.rest_frequency || 30}} 分钟</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="emergency-section" bindtap="goToEmergency">
+    <view class="emergency-icon">
+      <text>☎</text>
+    </view>
+    <text class="emergency-text">紧急联系人</text>
+  </view>
+  
+  <view class="other-section">
+    <view class="section-title">其他</view>
+    <view class="other-item" bindtap="goToContact">
+      <view class="item-icon">☏</view>
+      <text class="item-text">联系客服</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="other-item" bindtap="goToFeedback">
+      <view class="item-icon">✎</view>
+      <text class="item-text">意见反馈</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="other-item" bindtap="goToAbout">
+      <view class="item-icon">ⓘ</view>
+      <text class="item-text">关于我们</text>
+      <text class="item-arrow">›</text>
+    </view>
+    <view class="other-item logout-btn" bindtap="logout">
+      <view class="item-icon">🚪</view>
+      <text class="item-text">退出登录</text>
+      <text class="item-arrow">›</text>
+    </view>
+  </view>
+</view>

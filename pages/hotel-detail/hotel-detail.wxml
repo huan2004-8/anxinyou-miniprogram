@@ -1,0 +1,101 @@
+<view class="container">
+  <scroll-view class="content-scroll" scroll-y="true">
+    <view class="hotel-image" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); display: flex; align-items: center; justify-content: center;">
+      <text style="font-size: 80rpx;">🏨</text>
+    </view>
+    
+    <view class="hotel-header">
+      <text class="hotel-name">{{hotel.name}}</text>
+      <view class="hotel-rating-row">
+        <text class="stars">{{getStars(hotel.rating)}}</text>
+        <text class="rating-score">{{hotel.rating}}</text>
+        <text class="review-count">({{hotel.review_count}}条评价)</text>
+      </view>
+      <view class="hotel-tags">
+        <text class="tag" wx:for="{{hotel.tags}}" wx:key="index">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="price-section">
+      <text class="price-label">价格</text>
+      <text class="price-value">¥{{hotel.price_per_night}}</text>
+      <text class="price-unit">起/晚</text>
+    </view>
+
+    <view class="info-card">
+      <view class="info-row">
+        <view class="info-item">
+          <text class="info-icon">📍</text>
+          <text class="info-text">{{hotel.address}}</text>
+        </view>
+      </view>
+      <view class="info-row">
+        <view class="info-item">
+          <text class="info-icon">☎️</text>
+          <text class="info-text">{{hotel.phone}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">🏆</text>
+          <text class="info-text">{{hotel.level}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">酒店介绍</text>
+      <text class="section-content">{{hotel.description}}</text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">设施服务</text>
+      <view class="facilities-grid">
+        <view class="facility-item" wx:for="{{hotel.facilities}}" wx:key="index">
+          <text class="facility-icon">{{item.icon}}</text>
+          <text class="facility-name">{{item.name}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">老年友好服务</text>
+      <view class="elderly-services">
+        <view class="elderly-item" wx:for="{{hotel.elderly_services}}" wx:key="index">
+          <text class="elderly-icon">✓</text>
+          <text class="elderly-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <text class="section-title">用户评价</text>
+      <view class="review-list">
+        <view class="review-item" wx:for="{{hotel.reviews}}" wx:key="index">
+          <view class="review-header">
+            <view class="reviewer-info">
+              <text class="reviewer-name">{{item.name}}</text>
+              <text class="review-date">{{item.date}}</text>
+            </view>
+            <text class="review-stars">{{getStars(item.rating)}}</text>
+          </view>
+          <text class="review-content">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <view class="collect-btn" bindtap="toggleCollect">
+      <text class="collect-icon">{{isCollected ? '❤️' : '🤍'}}</text>
+      <text class="collect-text">{{isCollected ? '已收藏' : '收藏'}}</text>
+    </view>
+    <view class="phone-btn" bindtap="makePhoneCall">
+      <text class="phone-icon">📞</text>
+      <text class="phone-text">电话咨询</text>
+    </view>
+    <view class="book-btn" bindtap="bookHotel">
+      <text class="book-text">立即预订</text>
+    </view>
+  </view>
+</view>

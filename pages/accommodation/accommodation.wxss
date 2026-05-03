@@ -1,0 +1,237 @@
+/* pages/accommodation/accommodation.wxss */
+.container {
+  background-color: #F5F5F5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabs {
+  display: flex;
+  background-color: #FFFFFF;
+  padding: 20rpx 40rpx;
+  border-bottom: 2rpx solid #E8E8E8;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  position: relative;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background-color: #2EB89B;
+  border-radius: 3rpx;
+}
+
+.tab-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.tab-item.active .tab-text {
+  color: #2EB89B;
+}
+
+.filter-bar {
+  background-color: #FFFFFF;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.date-section {
+  display: flex;
+  align-items: center;
+}
+
+.date-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.date-label {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.date-value {
+  font-size: 26rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.date-separator {
+  font-size: 24rpx;
+  color: #CCCCCC;
+  margin: 0 10rpx;
+}
+
+.divider {
+  width: 2rpx;
+  height: 40rpx;
+  background-color: #E8E8E8;
+  margin: 0 20rpx;
+}
+
+.location-section {
+  display: flex;
+  align-items: center;
+}
+
+.location-text {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.arrow-icon {
+  width: 20rpx;
+  height: 20rpx;
+  margin-left: 8rpx;
+  opacity: 0.5;
+}
+
+.filter-tag {
+  display: flex;
+  align-items: center;
+  background-color: rgba(46, 184, 155, 0.1);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.filter-text {
+  font-size: 24rpx;
+  color: #2EB89B;
+}
+
+.sort-bar {
+  display: flex;
+  background-color: #FFFFFF;
+  padding: 20rpx 30rpx;
+  border-bottom: 2rpx solid #E8E8E8;
+}
+
+.sort-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sort-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.hotel-scroll {
+  flex: 1;
+  padding: 20rpx;
+}
+
+.hotel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.hotel-card {
+  width: calc(50% - 10rpx);
+  background-color: #FFFFFF;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.05);
+}
+
+.hotel-image {
+  width: 100%;
+  height: 220rpx;
+}
+
+.hotel-info {
+  padding: 16rpx;
+}
+
+.hotel-name {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hotel-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+}
+
+.hotel-rating {
+  font-size: 22rpx;
+  color: #FFB800;
+}
+
+.hotel-distance {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.hotel-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hotel-price {
+  font-size: 28rpx;
+  color: #FF6B6B;
+  font-weight: bold;
+}
+
+.favorite-btn {
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.homestay-extra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.host-info {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+.feature-tag {
+  font-size: 20rpx;
+  color: #2EB89B;
+  background-color: rgba(46, 184, 155, 0.1);
+  padding: 5rpx 12rpx;
+  border-radius: 12rpx;
+}

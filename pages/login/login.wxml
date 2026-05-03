@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="header">
+    <view class="logo-section">
+      <image class="logo" src="../../assets/app.jpg" mode="aspectFit"></image>
+      <text class="app-name">安心游</text>
+    </view>
+    <view class="illustration">
+      <view class="background-text">安心游</view>
+      <view class="background-text">安心游</view>
+      <view class="background-text">安心游</view>
+      <view class="background-text">安心游</view>
+      <view class="background-text">安心游</view>
+    </view>
+  </view>
+
+  <view class="content">
+    <text class="title">欢迎登录</text>
+    
+    <view class="login-buttons">
+      <button 
+        class="login-btn wechat-btn" 
+        open-type="getUserInfo"
+        bindgetuserinfo="handleGetUserInfo"
+        lang="zh_CN"
+      >
+        <text class="btn-icon">💬</text>
+        <text class="btn-text">微信登录</text>
+      </button>
+    </view>
+
+    <view class="agreement">
+      <view class="checkbox" bindtap="toggleAgree">
+        <view class="checkbox-inner {{isAgreed ? 'checked' : ''}}">
+          <text wx:if="{{isAgreed}}" class="check-icon">✓</text>
+        </view>
+      </view>
+      <text class="agreement-text">已阅读并同意</text>
+      <text class="link-text">《服务条款》</text>
+      <text class="agreement-text">和</text>
+      <text class="link-text">《隐私政策》</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="copyright">© 2024 安心游 老年旅游平台</text>
+  </view>
+</view>
