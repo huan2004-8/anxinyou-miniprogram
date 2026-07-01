@@ -1,8 +1,6 @@
 <view class="container">
   <scroll-view class="content-scroll" scroll-y="true">
-    <view class="hotel-image" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); display: flex; align-items: center; justify-content: center;">
-      <text style="font-size: 80rpx;">🏨</text>
-    </view>
+    <image class="hotel-image" src="/assets/jiudian{{hotel.id}}.jpg" mode="aspectFill"></image>
     
     <view class="hotel-header">
       <text class="hotel-name">{{hotel.name}}</text>

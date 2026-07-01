@@ -1,0 +1,15 @@
+<view class="custom-tabbar">
+  <view 
+    wx:for="{{tabList}}" 
+    wx:key="index" 
+    class="tab-item {{currentIndex === index ? 'active' : ''}}"
+    bindtap="switchTab"
+    data-index="{{index}}"
+    data-path="{{item.path}}"
+  >
+    <view class="tab-icon-wrapper">
+      <text class="tab-icon">{{item.icon}}</text>
+    </view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

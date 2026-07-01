@@ -6,7 +6,12 @@
     "pages/tour-group/tour-group",
     "pages/my/my",
     "pages/tour-detail/tour-detail",
-    "pages/hotel-detail/hotel-detail"
+    "pages/hotel-detail/hotel-detail",
+    "pages/edit-profile/edit-profile",
+    "pages/tours/tours",
+    "pages/smart-trip/smart-trip",
+    "pages/safety-guide/safety-guide",
+    "pages/favorites/favorites"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -17,25 +22,33 @@
   },
   "tabBar": {
     "color": "#999999",
-    "selectedColor": "#00b894",
+    "selectedColor": "#2EB89B",
     "borderStyle": "black",
     "backgroundColor": "#ffffff",
     "list": [
       {
         "pagePath": "pages/home/home",
-        "text": "首页"
+        "text": "首页",
+        "iconPath": "assets/shouye1.jpg",
+        "selectedIconPath": "assets/shouye2.jpg"
       },
       {
         "pagePath": "pages/accommodation/accommodation",
-        "text": "住宿"
+        "text": "住宿",
+        "iconPath": "assets/zhusu1.jpg",
+        "selectedIconPath": "assets/zhusu2.jpg"
       },
       {
         "pagePath": "pages/tour-group/tour-group",
-        "text": "出行"
+        "text": "出行",
+        "iconPath": "assets/chuxing1.jpg",
+        "selectedIconPath": "assets/chuxing2.jpg"
       },
       {
         "pagePath": "pages/my/my",
-        "text": "我的"
+        "text": "我的",
+        "iconPath": "assets/wode1.jpg",
+        "selectedIconPath": "assets/wode2.jpg"
       }
     ]
   },

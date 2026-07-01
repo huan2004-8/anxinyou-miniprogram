@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="header">
+    <text class="title">安心旅游团</text>
+    <text class="subtitle">专为老年人定制的优质旅游线路</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <text class="loading-icon">⏳</text>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:if="{{error}}" class="error">
+    <text class="error-text">{{error}}</text>
+  </view>
+
+  <view wx:if="{{!loading && !error}}" class="tour-list">
+    <view wx:for="{{tourGroups}}" wx:key="id" class="tour-card" bindtap="goToTourDetail" data-id="{{item.id}}">
+      <image class="tour-image" src="/assets/tour{{item.id}}.jpg" mode="aspectFill"></image>
+      <view class="tour-header">
+        <view class="tour-icon">🚌</view>
+        <view class="tour-info">
+          <text class="tour-name">{{item.name}}</text>
+          <view class="tour-meta">
+            <text class="tour-destination">{{item.destination}}</text>
+            <text class="tour-duration">{{item.duration}}日游</text>
+          </view>
+          <text class="tour-date">出发日期: {{item.start_date}}</text>
+        </view>
+        <view class="tour-status {{item.status === 'active' ? 'active' : 'finished'}}">
+          {{item.status === 'active' ? '报名中' : '已结束'}}
+        </view>
+      </view>
+      
+      <text class="tour-desc">{{item.description}}</text>
+      
+      <view class="tour-itinerary" wx:if="{{item.itinerary}}">
+        <text class="itinerary-label">📋 行程安排：</text>
+        <text class="itinerary-text">{{item.itinerary}}</text>
+      </view>
+      
+      <view class="tour-footer">
+        <view class="tour-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">{{item.price}}</text>
+          <text class="price-unit">起/人</text>
+        </view>
+        <view class="tour-progress">
+          <view class="progress-bar">
+            <view class="progress-fill" style="width: {{(item.current_count / item.max_capacity) * 100}}%"></view>
+          </view>
+          <text class="progress-text">{{item.current_count}}/{{item.max_capacity}}人已报名</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

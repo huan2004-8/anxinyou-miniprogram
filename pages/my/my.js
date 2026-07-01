@@ -34,9 +34,8 @@ Page({
   },
 
   goToFavorites: function() {
-    const userId = this.data.userInfo.id
     wx.navigateTo({
-      url: `/pages/accommodation/accommodation?user_id=${userId}`
+      url: '/pages/favorites/favorites'
     })
   },
 
@@ -123,9 +122,8 @@ Page({
   },
 
   editProfile: function() {
-    wx.showToast({
-      title: '编辑资料功能开发中',
-      icon: 'none'
+    wx.navigateTo({
+      url: '/pages/edit-profile/edit-profile'
     })
   },
 

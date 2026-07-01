@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="section" wx:if="{{hotelFavorites.length > 0}}">
+    <view class="section-title">酒店收藏</view>
+    <view class="favorite-list">
+      <view class="favorite-item" wx:for="{{hotelFavorites}}" wx:key="id">
+        <view class="favorite-icon hotel-icon">🏨</view>
+        <view class="favorite-info">
+          <text class="favorite-name">{{item.name}}</text>
+          <text class="favorite-type">酒店</text>
+        </view>
+        <view class="favorite-actions">
+          <text class="delete-btn" bindtap="removeFavorite" data-id="{{item.id}}" data-type="hotel">取消收藏</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{homestayFavorites.length > 0}}">
+    <view class="section-title">民宿收藏</view>
+    <view class="favorite-list">
+      <view class="favorite-item" wx:for="{{homestayFavorites}}" wx:key="id">
+        <view class="favorite-icon homestay-icon">🏠</view>
+        <view class="favorite-info">
+          <text class="favorite-name">{{item.name}}</text>
+          <text class="favorite-type">民宿</text>
+        </view>
+        <view class="favorite-actions">
+          <text class="delete-btn" bindtap="removeFavorite" data-id="{{item.id}}" data-type="homestay">取消收藏</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section" wx:if="{{tourFavorites.length > 0}}">
+    <view class="section-title">旅游团收藏</view>
+    <view class="favorite-list">
+      <view class="favorite-item" wx:for="{{tourFavorites}}" wx:key="id">
+        <view class="favorite-icon tour-icon">🚌</view>
+        <view class="favorite-info">
+          <text class="favorite-name">{{item.name}}</text>
+          <text class="favorite-type">旅游团</text>
+        </view>
+        <view class="favorite-actions">
+          <text class="delete-btn" bindtap="removeFavorite" data-id="{{item.id}}" data-type="tour_group">取消收藏</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{isEmpty}}">
+    <view class="empty-icon">❤️</view>
+    <text class="empty-text">暂无收藏</text>
+    <text class="empty-hint">快去收藏喜欢的酒店、民宿和旅游团吧</text>
+  </view>
+</view>

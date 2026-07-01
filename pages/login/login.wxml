@@ -4,13 +4,6 @@
       <image class="logo" src="../../assets/app.jpg" mode="aspectFit"></image>
       <text class="app-name">安心游</text>
     </view>
-    <view class="illustration">
-      <view class="background-text">安心游</view>
-      <view class="background-text">安心游</view>
-      <view class="background-text">安心游</view>
-      <view class="background-text">安心游</view>
-      <view class="background-text">安心游</view>
-    </view>
   </view>
 
   <view class="content">
@@ -29,8 +22,8 @@
     </view>
 
     <view class="agreement">
-      <view class="checkbox" bindtap="toggleAgree">
-        <view class="checkbox-inner {{isAgreed ? 'checked' : ''}}">
+      <view class="checkbox-wrapper">
+        <view class="checkbox {{isAgreed ? 'checked' : ''}}" bindtap="toggleAgree">
           <text wx:if="{{isAgreed}}" class="check-icon">✓</text>
         </view>
       </view>

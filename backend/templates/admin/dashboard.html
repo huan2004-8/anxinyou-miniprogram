@@ -230,6 +230,7 @@
         <div class="menu-section">
             <div class="menu-section-title">产品管理</div>
             <button onclick="loadHotels()">酒店管理</button>
+            <button onclick="loadHomestays()">民宿管理</button>
             <button onclick="loadTourGroups()">旅游团管理</button>
         </div>
         
@@ -251,7 +252,14 @@
     <div class="content">
         <div class="content-header">
             <h1 id="pageTitle">用户管理</h1>
-            <button class="btn-add" onclick="showAddModal()">添加</button>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <input type="text" id="searchInput" placeholder="搜索..." style="padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px; width: 200px;">
+                <button class="btn-add" onclick="showAddModal()">添加</button>
+            </div>
+        </div>
+        
+        <div id="filterBar" style="display: none; margin-bottom: 20px; padding: 15px; background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <div id="filterContent"></div>
         </div>
         
         <div class="table-container">
@@ -354,6 +362,32 @@
             <div class="modal-buttons">
                 <button class="btn-cancel" onclick="closeTourModal()">取消</button>
                 <button class="btn-save" onclick="saveTour()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="homestayModal">
+        <div class="modal-content">
+            <h3 id="homestayModalTitle">添加民宿</h3>
+            <input type="hidden" id="homestayId">
+            <input type="text" id="homestayName" placeholder="民宿名称" required>
+            <input type="text" id="homestayCity" placeholder="所在城市" required>
+            <input type="text" id="homestayAddress" placeholder="民宿地址">
+            <input type="text" id="homestayPhone" placeholder="联系电话">
+            <input type="number" step="0.01" id="homestayPrice" placeholder="每晚价格" required>
+            <input type="number" step="0.1" id="homestayRating" placeholder="评分(0-5)" value="0">
+            <input type="text" id="homestayDistance" placeholder="位置描述">
+            <input type="text" id="homestayHost" placeholder="房东姓名">
+            <input type="text" id="homestayFeature" placeholder="特色描述">
+            <textarea id="homestayFacilities" placeholder="设施描述"></textarea>
+            <textarea id="homestayDescription" placeholder="民宿描述"></textarea>
+            <label style="display: flex; align-items: center; margin-bottom: 15px;">
+                <input type="checkbox" id="homestayElderlyFriendly" checked style="margin-right: 10px;">
+                <span>老年友好</span>
+            </label>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeHomestayModal()">取消</button>
+                <button class="btn-save" onclick="saveHomestay()">保存</button>
             </div>
         </div>
     </div>
@@ -478,6 +512,44 @@
                 });
             } else {
                 tbody.innerHTML = '<tr><td colspan="9" class="no-data">暂无酒店数据</td></tr>';
+            }
+        }
+
+        async function loadHomestays() {
+            document.getElementById('pageTitle').textContent = '民宿管理';
+            document.querySelector('.btn-add').style.display = 'block';
+            document.querySelector('.btn-add').onclick = showAddHomestayModal;
+            
+            const headers = ['ID', '民宿名称', '城市', '位置', '房东', '特色', '价格', '评分', '老年友好', '操作'];
+            setTableHeaders(headers);
+            
+            const response = await fetch('/admin/homestays', { headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await response.json();
+            const tbody = document.querySelector('#mainTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.homestays && data.homestays.length > 0) {
+                data.homestays.forEach(homestay => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${homestay.id}</td>
+                        <td>${homestay.name || '-'}</td>
+                        <td>${homestay.city || '-'}</td>
+                        <td>${homestay.distance || '-'}</td>
+                        <td>${homestay.host || '-'}</td>
+                        <td>${homestay.feature || '-'}</td>
+                        <td>¥${homestay.price_per_night || 0}</td>
+                        <td>${homestay.rating || 0}</td>
+                        <td>${homestay.elderly_friendly ? '是' : '否'}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editHomestay(${homestay.id})">编辑</button>
+                            <button class="btn-delete" onclick="deleteHomestay(${homestay.id})">删除</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = '<tr><td colspan="10" class="no-data">暂无民宿数据</td></tr>';
             }
         }
 
@@ -988,6 +1060,94 @@
 
         function closeTourModal() {
             document.getElementById('tourModal').style.display = 'none';
+        }
+
+        function showAddHomestayModal() {
+            document.getElementById('homestayModalTitle').textContent = '添加民宿';
+            document.getElementById('homestayId').value = '';
+            document.getElementById('homestayName').value = '';
+            document.getElementById('homestayCity').value = '';
+            document.getElementById('homestayAddress').value = '';
+            document.getElementById('homestayPhone').value = '';
+            document.getElementById('homestayPrice').value = '';
+            document.getElementById('homestayRating').value = '0';
+            document.getElementById('homestayDistance').value = '';
+            document.getElementById('homestayHost').value = '';
+            document.getElementById('homestayFeature').value = '';
+            document.getElementById('homestayFacilities').value = '';
+            document.getElementById('homestayDescription').value = '';
+            document.getElementById('homestayElderlyFriendly').checked = true;
+            document.getElementById('homestayModal').style.display = 'flex';
+        }
+
+        async function editHomestay(id) {
+            const response = await fetch(`/admin/homestays/${id}`, { headers: { 'Authorization': `Bearer ${token}` } });
+            const homestay = await response.json();
+            
+            document.getElementById('homestayModalTitle').textContent = '编辑民宿';
+            document.getElementById('homestayId').value = homestay.id;
+            document.getElementById('homestayName').value = homestay.name || '';
+            document.getElementById('homestayCity').value = homestay.city || '';
+            document.getElementById('homestayAddress').value = homestay.address || '';
+            document.getElementById('homestayPhone').value = homestay.phone || '';
+            document.getElementById('homestayPrice').value = homestay.price_per_night || '';
+            document.getElementById('homestayRating').value = homestay.rating || '0';
+            document.getElementById('homestayDistance').value = homestay.distance || '';
+            document.getElementById('homestayHost').value = homestay.host || '';
+            document.getElementById('homestayFeature').value = homestay.feature || '';
+            document.getElementById('homestayFacilities').value = homestay.facilities || '';
+            document.getElementById('homestayDescription').value = homestay.description || '';
+            document.getElementById('homestayElderlyFriendly').checked = homestay.elderly_friendly || false;
+            document.getElementById('homestayModal').style.display = 'flex';
+        }
+
+        async function saveHomestay() {
+            const id = document.getElementById('homestayId').value;
+            const data = {
+                name: document.getElementById('homestayName').value,
+                city: document.getElementById('homestayCity').value,
+                address: document.getElementById('homestayAddress').value,
+                phone: document.getElementById('homestayPhone').value,
+                price_per_night: document.getElementById('homestayPrice').value,
+                rating: document.getElementById('homestayRating').value,
+                distance: document.getElementById('homestayDistance').value,
+                host: document.getElementById('homestayHost').value,
+                feature: document.getElementById('homestayFeature').value,
+                facilities: document.getElementById('homestayFacilities').value,
+                description: document.getElementById('homestayDescription').value,
+                elderly_friendly: document.getElementById('homestayElderlyFriendly').checked
+            };
+
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/admin/homestays/${id}` : '/admin/homestays';
+
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                closeHomestayModal();
+                loadHomestays();
+            } else {
+                alert('保存失败');
+            }
+        }
+
+        async function deleteHomestay(id) {
+            if (confirm('确定要删除该民宿吗？')) {
+                const response = await fetch(`/admin/homestays/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) loadHomestays();
+                else alert('删除失败');
+            }
+        }
+
+        function closeHomestayModal() {
+            document.getElementById('homestayModal').style.display = 'none';
         }
 
         async function deleteTrip(id) {

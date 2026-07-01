@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request, render_template, redirect
 from flask_cors import CORS
 from flask_migrate import Migrate
 from config import Config
-from models import db, User, Admin, EmergencyContact, Hotel, TourGroup, Trip, UserTourSignup, Favorite, Message, SystemSetting
+from models import db, User, Admin, EmergencyContact, Hotel, Homestay, TourGroup, Trip, UserTourSignup, Favorite, Message, SystemSetting
 import hashlib
 import uuid
 import jwt
@@ -22,6 +22,20 @@ db.init_app(app)
 migrate = Migrate(app, db)
 
 app.secret_key = SECRET_KEY
+app.config['JSON_AS_ASCII'] = False
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
+
+@app.before_request
+def before_request():
+    if request.method in ['POST', 'PUT']:
+        if request.data:
+            request.data = request.data.decode('utf-8')
+
+@app.after_request
+def after_request(response):
+    if request.path.startswith('/api/'):
+        response.headers['Content-Type'] = 'application/json; charset=utf-8'
+    return response
 
 
 @app.route('/')
@@ -108,25 +122,27 @@ def test_login():
     else:
         data = request.form.to_dict()
     
-    nickname = data.get('nickname', '微信用户')
+    wang_openid = 'oGHI345jk1678'
     
-    test_openids = ['oABC123def456', 'oDEF789ghi012', 'oGHI345jk1678']
-    random_openid = test_openids[hash(nickname) % 3]
-    
-    user = User.query.filter_by(openid=random_openid).first()
+    user = User.query.filter_by(openid=wang_openid).first()
     
     if not user:
         user = User(
-            openid=random_openid,
-            nickname=nickname,
-            avatar_url=data.get('avatar_url', '')
+            openid=wang_openid,
+            nickname='王叔叔',
+            avatar_url='https://example.com/avatar3.jpg',
+            phone='13711223344',
+            age=58,
+            health_status='糖尿病',
+            walking_distance=2500,
+            rest_frequency=3
         )
         db.session.add(user)
         db.session.commit()
     
     token = jwt.encode({
         'user_id': user.id,
-        'openid': random_openid,
+        'openid': wang_openid,
         'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=24)
     }, SECRET_KEY, algorithm='HS256')
     
@@ -175,11 +191,8 @@ def create_user():
 @app.route('/api/users/<int:user_id>', methods=['PUT'])
 def update_user(user_id):
     user = User.query.get_or_404(user_id)
-    data = {}
-    if request.is_json:
-        data = request.get_json()
-    else:
-        data = request.form.to_dict()
+    data = request.get_json() or {}
+    print(f"Received data: {data}")
 
     if 'nickname' in data:
         user.nickname = data['nickname']
@@ -197,7 +210,10 @@ def update_user(user_id):
         user.rest_frequency = data['rest_frequency']
 
     db.session.commit()
-    return jsonify(user.to_dict())
+    
+    response = jsonify(user.to_dict())
+    response.headers['Content-Type'] = 'application/json; charset=utf-8'
+    return response
 
 
 @app.route('/api/hotels', methods=['GET'])
@@ -524,10 +540,16 @@ def api_admin_login():
     password = data.get('password')
     
     admin = Admin.query.filter_by(username=username).first()
-    if admin and admin.password_hash == hashlib.md5(password.encode()).hexdigest():
+    password_md5 = hashlib.md5(password.encode()).hexdigest()
+    if admin and (admin.password_hash == password_md5 or admin.password_hash == password):
+        token = jwt.encode({
+            'admin_id': admin.id,
+            'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=24)
+        }, SECRET_KEY, algorithm='HS256')
         return jsonify({
             'success': True,
             'message': '登录成功',
+            'token': token,
             'admin': admin.to_dict()
         })
     else:
@@ -962,6 +984,89 @@ def get_admin_hotels():
         jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
         hotels = Hotel.query.all()
         return jsonify({'hotels': [h.to_dict() for h in hotels]})
+    except Exception as e:
+        return jsonify({'error': '未授权'}), 401
+
+
+@app.route('/admin/homestays', methods=['GET'])
+def get_admin_homestays():
+    token = request.headers.get('Authorization', '').replace('Bearer ', '')
+    try:
+        jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+        homestays = Homestay.query.all()
+        return jsonify({'homestays': [h.to_dict() for h in homestays]})
+    except Exception as e:
+        return jsonify({'error': '未授权'}), 401
+
+
+@app.route('/admin/homestays', methods=['POST'])
+def add_admin_homestay():
+    token = request.headers.get('Authorization', '').replace('Bearer ', '')
+    try:
+        jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+        data = {}
+        if request.is_json:
+            data = request.get_json()
+        else:
+            data = request.form.to_dict()
+        
+        homestay = Homestay(
+            name=data.get('name'),
+            city=data.get('city'),
+            address=data.get('address'),
+            phone=data.get('phone'),
+            price_per_night=data.get('price_per_night'),
+            rating=data.get('rating', 0),
+            elderly_friendly=data.get('elderly_friendly', True),
+            distance=data.get('distance'),
+            host=data.get('host'),
+            feature=data.get('feature'),
+            facilities=data.get('facilities'),
+            description=data.get('description')
+        )
+        db.session.add(homestay)
+        db.session.commit()
+        return jsonify(homestay.to_dict()), 201
+    except Exception as e:
+        return jsonify({'error': str(e)}), 401
+
+
+@app.route('/admin/homestays/<int:id>', methods=['GET', 'PUT', 'DELETE'])
+def admin_homestay_detail(id):
+    token = request.headers.get('Authorization', '').replace('Bearer ', '')
+    try:
+        jwt.decode(token, SECRET_KEY, algorithms=['HS256'])
+        homestay = Homestay.query.get_or_404(id)
+        
+        if request.method == 'GET':
+            return jsonify(homestay.to_dict())
+        
+        if request.method == 'PUT':
+            data = {}
+            if request.is_json:
+                data = request.get_json()
+            else:
+                data = request.form.to_dict()
+            
+            homestay.name = data.get('name', homestay.name)
+            homestay.city = data.get('city', homestay.city)
+            homestay.address = data.get('address', homestay.address)
+            homestay.phone = data.get('phone', homestay.phone)
+            homestay.price_per_night = data.get('price_per_night', homestay.price_per_night)
+            homestay.rating = data.get('rating', homestay.rating)
+            homestay.elderly_friendly = data.get('elderly_friendly', homestay.elderly_friendly)
+            homestay.distance = data.get('distance', homestay.distance)
+            homestay.host = data.get('host', homestay.host)
+            homestay.feature = data.get('feature', homestay.feature)
+            homestay.facilities = data.get('facilities', homestay.facilities)
+            homestay.description = data.get('description', homestay.description)
+            db.session.commit()
+            return jsonify(homestay.to_dict())
+        
+        if request.method == 'DELETE':
+            db.session.delete(homestay)
+            db.session.commit()
+            return jsonify({'success': True})
     except Exception as e:
         return jsonify({'error': '未授权'}), 401
 

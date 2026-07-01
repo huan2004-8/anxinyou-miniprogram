@@ -31,20 +31,18 @@ Page({
         });
         break;
       case 'trip':
-        wx.showToast({
-          title: '智能行程功能开发中',
-          icon: 'none'
+        wx.navigateTo({
+          url: '/pages/smart-trip/smart-trip'
         });
         break;
       case 'tour':
-        wx.switchTab({
-          url: '/pages/tour-group/tour-group'
+        wx.navigateTo({
+          url: '/pages/tours/tours'
         });
         break;
       case 'guide':
-        wx.showToast({
-          title: '安全指南功能开发中',
-          icon: 'none'
+        wx.navigateTo({
+          url: '/pages/safety-guide/safety-guide'
         });
         break;
     }
@@ -91,7 +89,7 @@ Page({
     this.setData({
       recommendedHotels: [
         {
-          id: 6,
+          id: 1,
           name: '松鹤楼养老酒店',
           city: '上海',
           price_per_night: 688,
@@ -100,7 +98,7 @@ Page({
           tags: ['无障碍通道', '医护站', '营养餐厅']
         },
         {
-          id: 7,
+          id: 2,
           name: '颐和康养中心',
           city: '北京',
           price_per_night: 888,
@@ -109,7 +107,7 @@ Page({
           tags: ['智能呼叫', '康复理疗', '花园散步']
         },
         {
-          id: 9,
+          id: 4,
           name: '海滨疗养酒店',
           city: '三亚',
           price_per_night: 1280,
@@ -122,8 +120,8 @@ Page({
   },
 
   goToTourGroup: function() {
-    wx.switchTab({
-      url: '/pages/tour-group/tour-group'
+    wx.navigateTo({
+      url: '/pages/tours/tours'
     });
   },
 

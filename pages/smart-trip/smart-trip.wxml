@@ -1,0 +1,105 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="page-title">智能行程</text>
+      <text class="page-subtitle">为您规划完美旅程</text>
+    </view>
+  </view>
+
+  <view class="main-content">
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">我的行程</text>
+        <text class="section-count">共 {{trips.length}} 个行程</text>
+      </view>
+
+      <view class="trip-list">
+        <view 
+          class="trip-card" 
+          wx:for="{{trips}}" 
+          wx:key="id" 
+          bindtap="showTripDetail"
+          data-id="{{item.id}}"
+        >
+          <view class="trip-status" style="background-color: {{getStatusColor(item.status)}}">
+            <text class="status-text">{{getStatusText(item.status)}}</text>
+          </view>
+          <view class="trip-info">
+            <text class="trip-name">{{item.name}}</text>
+            <view class="trip-meta">
+              <text class="meta-item">📍 {{item.destination}}</text>
+              <text class="meta-item">🏨 {{item.hotel}}</text>
+            </view>
+            <view class="trip-date">
+              <text class="date-text">{{item.startDate}} ~ {{item.endDate}}</text>
+            </view>
+            <view class="trip-progress">
+              <view class="progress-bar">
+                <view class="progress-fill" style="width: {{item.progress}}%"></view>
+              </view>
+              <text class="progress-text">{{item.progress}}%</text>
+            </view>
+          </view>
+          <text class="arrow-icon">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-header">
+        <text class="section-title">行程小贴士</text>
+      </view>
+      <view class="tips-list">
+        <view class="tip-item">
+          <text class="tip-icon">💊</text>
+          <text class="tip-text">出行前请准备好常用药品</text>
+        </view>
+        <view class="tip-item">
+          <text class="tip-icon">📱</text>
+          <text class="tip-text">保持手机畅通，方便联系</text>
+        </view>
+        <view class="tip-item">
+          <text class="tip-icon">👕</text>
+          <text class="tip-text">根据目的地天气准备衣物</text>
+        </view>
+        <view class="tip-item">
+          <text class="tip-icon">💳</text>
+          <text class="tip-text">携带身份证和必要证件</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="modal-content" catchtap="closeDetail">
+      <view class="modal-header">
+        <text class="modal-title">{{selectedTrip.name}}</text>
+        <view class="modal-status" style="background-color: {{getStatusColor(selectedTrip.status)}}">
+          {{getStatusText(selectedTrip.status)}}
+        </view>
+        <text class="close-btn" bindtap="closeDetail">✕</text>
+      </view>
+      <view class="modal-body">
+        <view class="detail-info">
+          <text class="info-item">📍 {{selectedTrip.destination}}</text>
+          <text class="info-item">🏨 {{selectedTrip.hotel}}</text>
+          <text class="info-item">📅 {{selectedTrip.startDate}} ~ {{selectedTrip.endDate}}</text>
+        </view>
+        <view class="itinerary-section">
+          <text class="itinerary-title">每日行程</text>
+          <view class="day-list">
+            <view class="day-item" wx:for="{{selectedTrip.days}}" wx:key="day">
+              <view class="day-number">Day {{item.day}}</view>
+              <view class="day-content">
+                <text class="day-title">{{item.title}}</text>
+                <text class="day-activity">{{item.activity}}</text>
+                <text class="day-time">⏰ {{item.time}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

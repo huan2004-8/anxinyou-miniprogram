@@ -1,8 +1,6 @@
 <view class="container">
   <scroll-view class="content-scroll" scroll-y="true">
-    <view class="tour-image" style="background: linear-gradient(135deg, #a8e0d2 0%, #55c9aa 100%); display: flex; align-items: center; justify-content: center;">
-      <text style="font-size: 80rpx;">🗺️</text>
-    </view>
+    <image class="tour-image" src="/assets/tour{{tour.id}}.jpg" mode="aspectFill"></image>
     
     <view class="tour-header">
       <text class="tour-name">{{tour.name}}</text>

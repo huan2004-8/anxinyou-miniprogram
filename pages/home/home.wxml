@@ -51,9 +51,7 @@
   <scroll-view class="tour-scroll" scroll-x="true">
     <view class="tour-cards">
       <view class="tour-card" wx:for="{{recommendedTours}}" wx:key="id" bindtap="goToTourDetail" data-id="{{item.id}}">
-        <view class="tour-image" style="background: linear-gradient(135deg, #a8e0d2 0%, #55c9aa 100%); display: flex; align-items: center; justify-content: center;">
-          <text style="font-size: 50rpx;">🗺️</text>
-        </view>
+        <image class="tour-image" src="/assets/tour{{item.id}}.jpg" mode="aspectFill"></image>
         <view class="tour-info">
           <text class="tour-name">{{item.name}}</text>
           <text class="tour-price">¥{{item.price}}起/{{item.duration}}日</text>
@@ -72,9 +70,7 @@
 
   <view class="hotel-list">
     <view class="hotel-card" wx:for="{{recommendedHotels}}" wx:key="id" bindtap="goToHotelDetail" data-id="{{item.id}}">
-      <view class="hotel-image" style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); display: flex; align-items: center; justify-content: center;">
-        <text style="font-size: 50rpx;">🏨</text>
-      </view>
+      <image class="hotel-image" src="/assets/jiudian{{item.id}}.jpg" mode="aspectFill"></image>
       <view class="hotel-content">
         <text class="hotel-name">{{item.name}}</text>
         <view class="hotel-rating">

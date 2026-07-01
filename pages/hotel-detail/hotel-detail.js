@@ -12,7 +12,7 @@ Page({
   loadHotelDetail: function(id) {
     const hotels = [
       {
-        id: 6,
+        id: 1,
         name: '松鹤楼养老酒店',
         city: '上海',
         address: '上海市浦东新区芳甸路300号',
@@ -47,7 +47,7 @@ Page({
         ]
       },
       {
-        id: 7,
+        id: 2,
         name: '颐和康养中心',
         city: '北京',
         address: '北京市朝阳区北苑路58号',
@@ -82,7 +82,7 @@ Page({
         ]
       },
       {
-        id: 8,
+        id: 3,
         name: '江南水乡民宿',
         city: '苏州',
         address: '苏州市姑苏区平江路25号',
@@ -113,7 +113,7 @@ Page({
         ]
       },
       {
-        id: 9,
+        id: 4,
         name: '海滨疗养酒店',
         city: '三亚',
         address: '三亚市海棠湾北路1号',

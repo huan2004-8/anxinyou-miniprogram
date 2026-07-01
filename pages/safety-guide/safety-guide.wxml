@@ -1,0 +1,81 @@
+<view class="container">
+  <view class="header">
+    <view class="header-bg"></view>
+    <view class="header-content">
+      <text class="page-title">安全指南</text>
+      <text class="page-subtitle">守护您的每一次出行</text>
+    </view>
+  </view>
+
+  <view class="main-content">
+    <view class="guide-list">
+      <view 
+        class="guide-card" 
+        wx:for="{{guides}}" 
+        wx:key="id" 
+        bindtap="toggleGuide"
+        data-id="{{item.id}}"
+      >
+        <view class="guide-header">
+          <view class="guide-icon" style="background-color: {{item.color}}">
+            <text class="icon-text">{{item.icon}}</text>
+          </view>
+          <view class="guide-title-wrap">
+            <text class="guide-title">{{item.title}}</text>
+            <text class="guide-count">共 {{item.items.length}} 条建议</text>
+          </view>
+          <text class="expand-icon">{{expandedGuide === item.id ? '▼' : '▶'}}</text>
+        </view>
+        
+        <view class="guide-content" wx:if="{{expandedGuide === item.id}}">
+          <view class="guide-items">
+            <view class="guide-item" wx:for="{{item.items}}" wx:key="title">
+              <text class="item-dot">●</text>
+              <view class="item-content">
+                <text class="item-title">{{item.title}}</text>
+                <text class="item-desc">{{item.content}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="emergency-section">
+      <view class="emergency-title">
+        <text class="title-icon">📞</text>
+        <text class="title-text">紧急联系方式</text>
+      </view>
+      <view class="emergency-list">
+        <view class="emergency-item">
+          <text class="emergency-icon">🚑</text>
+          <view class="emergency-info">
+            <text class="emergency-label">医疗急救</text>
+            <text class="emergency-number">120</text>
+          </view>
+        </view>
+        <view class="emergency-item">
+          <text class="emergency-icon">👮</text>
+          <view class="emergency-info">
+            <text class="emergency-label">报警求助</text>
+            <text class="emergency-number">110</text>
+          </view>
+        </view>
+        <view class="emergency-item">
+          <text class="emergency-icon">🔥</text>
+          <view class="emergency-info">
+            <text class="emergency-label">火警救援</text>
+            <text class="emergency-number">119</text>
+          </view>
+        </view>
+        <view class="emergency-item">
+          <text class="emergency-icon">🚗</text>
+          <view class="emergency-info">
+            <text class="emergency-label">交通事故</text>
+            <text class="emergency-number">122</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

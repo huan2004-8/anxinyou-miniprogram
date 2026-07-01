@@ -70,7 +70,7 @@ Page({
       this.setData({
         hotels: [
           {
-            id: 6,
+            id: 1,
             name: '松鹤楼养老酒店',
             city: '上海',
             address: '上海市浦东新区芳甸路300号',
@@ -85,7 +85,7 @@ Page({
             description: '专为老年人设计的舒适酒店，配备专业护理人员。'
           },
           {
-            id: 7,
+            id: 2,
             name: '颐和康养中心',
             city: '北京',
             address: '北京市朝阳区北苑路58号',
@@ -100,7 +100,7 @@ Page({
             description: '五星级康养服务，提供个性化健康管理。'
           },
           {
-            id: 8,
+            id: 3,
             name: '江南水乡民宿',
             city: '苏州',
             address: '苏州市姑苏区平江路25号',
@@ -115,7 +115,7 @@ Page({
             description: '适合喜欢安静的老人，但需上下楼梯。'
           },
           {
-            id: 9,
+            id: 4,
             name: '海滨疗养酒店',
             city: '三亚',
             address: '三亚市海棠湾北路1号',
@@ -136,6 +136,7 @@ Page({
         hotels: [
           {
             id: 101,
+            imageIndex: 1,
             name: '田园牧歌民宿',
             city: '北京',
             rating: 4.9,
@@ -149,6 +150,7 @@ Page({
           },
           {
             id: 102,
+            imageIndex: 2,
             name: '山水人家民宿',
             city: '北京',
             rating: 4.8,
@@ -162,6 +164,7 @@ Page({
           },
           {
             id: 103,
+            imageIndex: 3,
             name: '四合院民宿',
             city: '北京',
             rating: 4.9,
@@ -175,6 +178,7 @@ Page({
           },
           {
             id: 104,
+            imageIndex: 4,
             name: '温馨小院民宿',
             city: '北京',
             rating: 4.7,
@@ -188,6 +192,7 @@ Page({
           },
           {
             id: 105,
+            imageIndex: 1,
             name: '香山人家民宿',
             city: '北京',
             rating: 4.8,
@@ -201,6 +206,7 @@ Page({
           },
           {
             id: 106,
+            imageIndex: 2,
             name: '运河人家民宿',
             city: '北京',
             rating: 4.6,

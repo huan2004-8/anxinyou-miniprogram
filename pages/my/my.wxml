@@ -3,10 +3,7 @@
     <view class="header-bg"></view>
     <view class="header-content">
       <view class="avatar" bindtap="viewAvatar">
-        <image wx:if="{{userInfo.avatar_url}}" class="avatar-img" src="{{userInfo.avatar_url}}" mode="aspectFill"></image>
-        <view wx:else class="avatar-default">
-          <text class="avatar-text">{{userInfo.nickname && userInfo.nickname.charAt(0) || 'A'}}</text>
-        </view>
+        <image class="avatar-img" src="../../assets/wan.jpg" mode="aspectFill"></image>
       </view>
       <view class="edit-btn" bindtap="editProfile">编辑资料</view>
     </view>
